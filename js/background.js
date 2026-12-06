@@ -3,21 +3,7 @@
  * Chrome Extension background script
  */
 
-import { API_CONFIG, PINNED_TABS_CONFIG } from './config.js';
-import authService from './services/auth.service.js';
-import authApi from './api/auth.js';
-import { SyncQueueService } from './services/sync-queue.common.js';
-import trialService from './services/trial.service.js';
-import vipService from './services/vip.service.js';
-import featureLimitService from './services/feature-limit.service.js';
-
-const STORAGE_KEYS_LOCAL = {
-  userId: 'userId',
-  deviceId: 'deviceId',
-  accessToken: 'accessToken',
-  tokenExpiresAt: 'tokenExpiresAt',
-  registeredAt: 'registeredAt'
-};
+import { PINNED_TABS_CONFIG, FEATURE_LIMITS } from './config.js';
 
 chrome.windows.onRemoved.addListener(async (windowId) => {
   try {
@@ -37,9 +23,21 @@ const i18n = {
 
   async initialize() {
     try {
-      const result = await chrome.storage.sync.get('language');
-      if (result.language) {
-        this.language = result.language;
+      // P3 收敛：语言偏好存 local，老版本 sync 值搬迁到 local 后清除
+      let lang = null;
+      const localResult = await chrome.storage.local.get('language');
+      if (localResult.language) {
+        lang = localResult.language;
+      } else {
+        const syncResult = await chrome.storage.sync.get('language');
+        if (syncResult.language) {
+          lang = syncResult.language;
+          await chrome.storage.local.set({ language: lang });
+          await chrome.storage.sync.remove('language');
+        }
+      }
+      if (lang) {
+        this.language = lang;
       } else {
         const browserLang = chrome.i18n.getUILanguage();
         this.language = browserLang.startsWith('zh') ? 'zh_CN' : 'en';
@@ -519,28 +517,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
-  if (action === 'syncQueueAddOperation') {
-    SyncQueueService.scheduleSync?.(2000);
-    return false;
-  }
-
-  if (action === 'AUTH_SUCCESS') {
-    (async () => {
-      try {
-        console.log('[background] AUTH_SUCCESS received');
-        const syncResult = await SyncQueueService.performSync();
-        if (syncResult?.success && syncResult.isFirstSync && syncResult.pulledData) {
-          const toastMessage = i18n.getMessage('firstSyncCompleted');
-          await chrome.storage.local.set({ pendingFirstSyncToast: toastMessage });
-        }
-      } catch (error) {
-        console.error('[background] Sync trigger error:', error);
-      }
-      sendResponse({ success: true });
-    })();
-    return true;
-  }
-
   // 处理 pinned-list 的 tab 操作委托
   // pinned-list 窗口会立即关闭，由 background 执行实际的 tab 操作
   if (action === 'pinnedListTabAction') {
@@ -864,22 +840,13 @@ async function openPinnedTabsWindow() {
 
 /**
  * 校验并执行「长期固定」/「取消长期固定」
- * 完整复刻 pinned-list.js handleLongTermPinnedClick 的业务规则。
+ * 纯本地化：移除邮箱验证/体验期/VIP 判定，仅保留本地上限检查。
  * @param {string} url - 固定 tab 的 URL
  * @param {number} [tabId] - 固定 tab 的 tabId（可能为 undefined）
  * @param {boolean} isCurrentlyLongTermPinned - 当前是否已长期固定
  * @returns {Promise<{allowed:boolean, stop?:{toast:string}, applyToggle?:Function}>}
  */
 async function resolveLongTermToggle(url, tabId, isCurrentlyLongTermPinned) {
-  // 邮箱验证
-  const isEmailVerified = await authService.isEmailVerified();
-  if (!isEmailVerified) {
-    return {
-      allowed: false,
-      stop: { toast: i18n.getMessage('longTermPinnedRequireVerification') || '长期固定功能需要完成邮箱验证后才能使用哦！' }
-    };
-  }
-
   // 读取当前固定列表，找到目标条目
   const result = await chrome.storage.local.get('pinnedTabs');
   const pinnedTabs = result.pinnedTabs || [];
@@ -887,19 +854,10 @@ async function resolveLongTermToggle(url, tabId, isCurrentlyLongTermPinned) {
     (url && t.url === url) || (tabId !== undefined && t.tabId === tabId)
   );
 
-  // 体验期状态（乐观模式，本地缓存优先）
-  let localTrialStatus = null;
-  let trialStatusError = null;
-  try {
-    localTrialStatus = await trialService.getTrialStatus();
-  } catch (e) {
-    trialStatusError = e;
-  }
-
   // 额度检查与切换动作（在满足条件时执行）
   const makeApplier = (next) => async () => {
     const now = new Date().toISOString();
-    // 写库前重新读取最新 pinnedTabs，缩小并发竞态窗口（防覆盖他端/后台变更）
+    // 写库前重新读取最新 pinnedTabs，缩小并发竞态窗口
     const freshResult = await chrome.storage.local.get('pinnedTabs');
     const freshTabs = freshResult.pinnedTabs || [];
     const updated = freshTabs.map(t => {
@@ -909,68 +867,20 @@ async function resolveLongTermToggle(url, tabId, isCurrentlyLongTermPinned) {
       return t;
     });
     await chrome.storage.local.set({ pinnedTabs: updated });
-    // 服务器同步
-    try {
-      const syncModule = await import(chrome.runtime.getURL('js/services/sync-queue.service.js'));
-      syncModule.default.addOperation('updateTab', {
-        tabId: tabId !== undefined && tabId !== null ? tabId : ('url:' + url),
-        url,
-        isLongTermPinned: next,
-        longTermPinnedAt: next ? now : null
-      }).catch(() => {});
-    } catch (e) { /* 同步失败不影响本地 */ }
   };
   const applySet = makeApplier(true);
   const applyCancel = makeApplier(false);
 
-  const checkLimit = async () => {
-    const limit = await featureLimitService.getFeatureLimit('longTermPinned', false, true);
-    const longTermCount = pinnedTabs.filter(t => t.isLongTermPinned).length;
-    if (!isCurrentlyLongTermPinned && limit !== -1 && longTermCount >= limit) {
-      return { blocked: true, limit };
-    }
-    return { blocked: false };
-  };
-
-  // 体验期内：限量 100（getFeatureLimit 决定）
-  if (localTrialStatus && localTrialStatus.isInTrialPeriod) {
-    const lim = await checkLimit();
-    if (lim.blocked) {
-      return { allowed: false, stop: { toast: i18n.getMessage('pinnedTabsLimit', lim.limit.toString()) || `长期固定标签页数量已达上限（最多${lim.limit}个）` } };
-    }
-    trialService.fetchTrialStatus().catch(err => console.info('[background] fetchTrialStatus failed:', err));
-    return { allowed: true, applyToggle: isCurrentlyLongTermPinned ? applyCancel : applySet };
-  }
-
-  // VIP 或 服务器异常乐观模式：限量
-  let vipStatus = null;
-  let vipStatusError = null;
-  try {
-    vipStatus = await vipService.getVipStatus(false);
-  } catch (e) {
-    vipStatusError = e;
-  }
-
-  if ((vipStatus && vipStatus.isVip) || trialStatusError || vipStatusError) {
-    if (trialStatusError || vipStatusError) {
-      console.info('[background] trial/vip server error, optimistic mode');
-    }
-    const lim = await checkLimit();
-    if (lim.blocked) {
-      return { allowed: false, stop: { toast: i18n.getMessage('pinnedTabsLimit', lim.limit.toString()) || `长期固定标签页数量已达上限（最多${lim.limit}个）` } };
-    }
-    return { allowed: true, applyToggle: isCurrentlyLongTermPinned ? applyCancel : applySet };
-  }
-
-  // 体验期结束 + 非 VIP 普通用户：限量并引导升级（用体验期映射的专用提示）
-  const lim = await checkLimit();
-  if (lim.blocked) {
-    const trialEnabled = localTrialStatus && localTrialStatus.trialEnabled;
-    const messageKey = trialEnabled ? 'longTermPinnedLimitExpired' : 'longTermPinnedLimitNoTrial';
-    const fallback = trialEnabled
-      ? `长期固定标签页数量已达上限（最多${lim.limit}个），体验期已结束，升级VIP会员即可继续使用更多功能哦！`
-      : `长期固定标签页数量已达上限（最多${lim.limit}个），升级VIP会员即可继续使用更多功能！`;
-    return { allowed: false, stop: { toast: i18n.getMessage(messageKey) || fallback } };
+  // 仅做数量上限判定（本地常量）
+  const limit = FEATURE_LIMITS.longTermPinned;
+  const longTermCount = pinnedTabs.filter(t => t.isLongTermPinned).length;
+  if (!isCurrentlyLongTermPinned && limit !== -1 && longTermCount >= limit) {
+    return {
+      allowed: false,
+      stop: {
+        toast: i18n.getMessage('pinnedTabsLimit', limit.toString()) || `长期固定标签页数量已达上限（最多${limit}个）`
+      }
+    };
   }
 
   return { allowed: true, applyToggle: isCurrentlyLongTermPinned ? applyCancel : applySet };
@@ -1025,17 +935,19 @@ async function handlePinnedOverlayAction(message, sendResponse) {
       }
 
       case 'syncLongTerm': {
+        // 纯本地化：直接更新本地 pinnedTabs 的长期固定标记
         try {
-          const syncQueueService = await import(chrome.runtime.getURL('js/services/sync-queue.service.js'));
-          syncQueueService.default.addOperation('updateTab', {
-            tabId: message.tabId,
-            url: message.url,
-            isLongTermPinned: message.isLongTermPinned,
-            longTermPinnedAt: message.longTermPinnedAt
-          }).catch(() => {});
+          const result = await chrome.storage.local.get('pinnedTabs');
+          const pinnedTabs = result.pinnedTabs || [];
+          const updated = pinnedTabs.map(t => {
+            if ((message.url && t.url === message.url) || (message.tabId != null && t.tabId === message.tabId)) {
+              return { ...t, isLongTermPinned: message.isLongTermPinned, longTermPinnedAt: message.longTermPinnedAt || (message.isLongTermPinned ? new Date().toISOString() : null) };
+            }
+            return t;
+          });
+          await chrome.storage.local.set({ pinnedTabs: updated });
           sendResponse({ success: true });
         } catch (e) {
-          // 同步失败不影响本地操作
           sendResponse({ success: false, error: e.message });
         }
         break;
@@ -1135,21 +1047,6 @@ async function updatePinnedTabUrlAndId(oldUrl, newUrl, newTabId, newTitle) {
 
   if (updated) {
     await chrome.storage.local.set({ pinnedTabs: updatedTabs });
-
-    // 如果是长期固定的 tab，同步 URL/title 变化到服务器
-    if (updatedTab && updatedTab.isLongTermPinned) {
-      const syncData = {
-        tabId: 'url:' + newUrl,
-        url: newUrl,
-        isLongTermPinned: true,
-        longTermPinnedAt: updatedTab.longTermPinnedAt
-      };
-      if (newTitle) {
-        syncData.title = newTitle;
-      }
-      SyncQueueService.addOperation('updateTab', syncData)
-        .catch(err => console.info('[background] Sync updateTab failed:', err));
-    }
   }
 }
 
@@ -1196,93 +1093,12 @@ chrome.runtime.onStartup.addListener(async () => {
   await initializeAll();
 });
 
-async function shouldRefreshToken() {
-  try {
-    const isRegistered = await authService.isRegistered();
-    if (!isRegistered) return false;
-    const { accessToken, tokenExpiresAt } = await chrome.storage.local.get([
-      STORAGE_KEYS_LOCAL.accessToken,
-      STORAGE_KEYS_LOCAL.tokenExpiresAt
-    ]);
-    if (!accessToken || !tokenExpiresAt) return true;
-    const expiresAt = new Date(tokenExpiresAt).getTime();
-    const now = Date.now();
-    const refreshThreshold = 5 * 24 * 60 * 60 * 1000;
-    return expiresAt - now < refreshThreshold;
-  } catch (error) {
-    console.error('Error checking token expiration:', error);
-    return true;
-  }
-}
-
-async function refreshAccessToken() {
-  try {
-    const { accessToken } = await chrome.storage.local.get(STORAGE_KEYS_LOCAL.accessToken);
-    if (!accessToken) return false;
-    const response = await authApi.refreshToken(accessToken);
-    if (response.data?.accessToken) {
-      await chrome.storage.local.set({
-        [STORAGE_KEYS_LOCAL.accessToken]: response.data.accessToken,
-        [STORAGE_KEYS_LOCAL.tokenExpiresAt]: response.data.expiresAt
-      });
-      return true;
-    }
-    return false;
-  } catch (error) {
-    console.error('Failed to refresh token:', error);
-    await chrome.storage.local.remove([
-      STORAGE_KEYS_LOCAL.accessToken,
-      STORAGE_KEYS_LOCAL.tokenExpiresAt
-    ]);
-    return false;
-  }
-}
-
-async function performSilentRegistration() {
-  try {
-    console.log('Starting silent registration...');
-    const result = await authService.silentRegister();
-    if (result) {
-      console.log('Silent registration completed successfully');
-    }
-  } catch (error) {
-    console.error('Error during silent registration:', error);
-  }
-}
-
-async function periodicTokenRefresh() {
-  try {
-    const needsRefresh = await shouldRefreshToken();
-    if (needsRefresh) {
-      const refreshed = await refreshAccessToken();
-      if (!refreshed) {
-        await authService.getAccessToken();
-      }
-    }
-  } catch (error) {
-    console.error('Error in periodic token refresh:', error);
-  }
-}
-
 async function initializeAll() {
   try {
     await i18n.initialize();
     await initializeState();
-    await performSilentRegistration();
-    await periodicTokenRefresh();
-    initializeSyncQueue();
   } catch (error) {
     console.error('[Background] Failed to initialize:', error);
-  }
-}
-
-function initializeSyncQueue() {
-  try {
-    const syncInterval = PINNED_TABS_CONFIG?.SYNC_INTERVAL || 30 * 60 * 1000;
-    SyncQueueService.startPeriodicSync(syncInterval);
-    console.log('[Background] Sync queue service initialized');
-  } catch (error) {
-    console.error('[Background] Failed to initialize sync queue:', error);
   }
 }
 
@@ -1293,10 +1109,3 @@ async function clearAllStorage() {
     console.error('[Background] Failed to clear storage:', error);
   }
 }
-
-chrome.alarms.create('tokenRefresh', { periodInMinutes: 720 });
-chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'tokenRefresh') {
-    periodicTokenRefresh();
-  }
-});

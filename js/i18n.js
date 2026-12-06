@@ -11,10 +11,23 @@ class I18nManager {
   // Initialize the i18n manager
   async initialize() {
     try {
-      // Load saved language preference
-      const result = await chrome.storage.sync.get('language');
-      if (result.language) {
-        this.language = result.language;
+      // P3 收敛：语言偏好统一存 local storage，并做一次 sync→local 搬迁
+      // （老版本语言存 chrome.storage.sync，这里读取后写入 local 并清除 sync）
+      let lang = null;
+      const localResult = await chrome.storage.local.get('language');
+      if (localResult.language) {
+        lang = localResult.language;
+      } else {
+        const syncResult = await chrome.storage.sync.get('language');
+        if (syncResult.language) {
+          lang = syncResult.language;
+          await chrome.storage.local.set({ language: lang });
+          await chrome.storage.sync.remove('language');
+        }
+      }
+
+      if (lang) {
+        this.language = lang;
       } else {
         // Use browser language as fallback
         const browserLang = chrome.i18n.getUILanguage();

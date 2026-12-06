@@ -21,16 +21,8 @@
     "storage",
     "activeTab",
     "alarms",
-    "system.display"
-  ],
-  "optional_permissions": [
-    "identity"
-  ],
-  "host_permissions": [
-    "http://localhost:41532/*",
-    "http://127.0.0.1:41532/*",
-    "https://mts-backend-qa.vercel.app/*",
-    "https://mytabsearch.us.kg/*"
+    "system.display",
+    "downloads"
   ],
   "web_accessible_resources": [
     {

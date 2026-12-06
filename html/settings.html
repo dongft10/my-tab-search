@@ -9,51 +9,6 @@
 </head>
 <body>
   <div class="settings-container">
-    <!-- 账户信息区域 -->
-    <section class="settings-section" id="account-section">
-      <h2 data-i18n="accountInfoTitle">账户信息</h2>
-      <div class="account-card">
-        <div class="account-info">
-          <div class="account-avatar" id="account-avatar">
-            <span id="avatar-letter">?</span>
-          </div>
-          <div class="account-details">
-            <p class="account-email" id="account-email" data-i18n="loadingText">加载中...</p>
-            <p class="account-status" id="account-status">
-              <span class="vip-badge" id="vip-badge" style="display: none;">VIP</span>
-            </p>
-          </div>
-          <div class="account-actions">
-            <button class="btn-login" id="btn-login" style="display: none;" data-i18n="loginOrRegister">登录 / 注册</button>
-            <button class="btn-logout" id="btn-logout" style="display: none;" data-i18n="logout">退出登录</button>
-          </div>
-        </div>
-
-        <!-- VIP 状态显示 -->
-        <div class="vip-status" id="vip-status" style="display: none;">
-          <div class="vip-info">
-            <span class="vip-label" data-i18n="vipStatusLabel">VIP状态:</span>
-            <span class="vip-value" id="vip-status-value">-</span>
-          </div>
-          <div class="vip-info">
-            <span class="vip-label" data-i18n="vipExpiresLabel">到期时间:</span>
-            <span class="vip-value" id="vip-expires">-</span>
-          </div>
-        </div>
-
-        <!-- 体验期状态显示 -->
-        <div class="trial-status" id="trial-status" style="display: none;">
-          <div class="trial-info">
-            <span class="trial-label" id="trial-label" data-i18n="trialRemainingLabel" style="display: none;">体验期剩余:</span>
-            <span class="trial-value" id="trial-days-left">-</span>
-          </div>
-          <button class="btn-trial-extend" id="btn-extend-trial" style="display: none;" data-i18n="extendTrial">
-            延展体验期
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- 快捷键设置 -->
     <section class="settings-section shortcuts-section">
       <h2 data-i18n="keyboardShortcutsTitle">快捷键设置</h2>
@@ -127,6 +82,19 @@
       </div>
     </section>
 
+    <!-- 数据备份 -->
+    <section class="settings-section backup-section">
+      <h2 data-i18n="backupSettingsTitle">数据备份</h2>
+      <p class="backup-tip" data-i18n="backupTipText">
+        所有数据仅保存在本机浏览器中。卸载或清除浏览器数据会导致固定标签等数据丢失，建议定期导出备份。
+      </p>
+      <div class="backup-actions">
+        <button class="btn-export" id="btn-export-backup" data-i18n="exportBackupBtn">导出备份</button>
+        <button class="btn-import" id="btn-import-backup" data-i18n="importBackupBtn">导入恢复</button>
+        <input type="file" id="backup-file-input" accept=".json,application/json" style="display: none;">
+      </div>
+    </section>
+
     <!-- 友情推荐 -->
     <section class="settings-section recommend-section">
       <div class="help-section-title">
@@ -155,56 +123,6 @@
 
     <!-- 状态消息 -->
     <div class="status-message" id="status-message"></div>
-
-    <!-- 登录弹窗 -->
-    <div class="login-modal" id="login-modal" style="display: none;">
-      <div class="login-modal-overlay"></div>
-      <div class="login-modal-content">
-        <button class="login-modal-close" id="login-modal-close">&times;</button>
-        <h2 data-i18n="loginOrRegister">登录 / 注册</h2>
-        
-        <!-- 邮箱登录 -->
-        <div class="login-section" id="login-email-section">
-          <div class="input-group">
-            <input type="email" id="login-email-input" data-i18n-placeholder="enterEmailPlaceholder" placeholder="请输入邮箱地址">
-          </div>
-          <button class="btn-primary" id="login-btn-send-code" data-i18n="sendVerificationCode">发送验证码</button>
-          
-          <div class="verify-section" id="login-verify-section" style="display: none;">
-            <div class="input-group">
-              <input type="text" id="login-code-input" data-i18n-placeholder="enterCodePlaceholder" placeholder="请输入验证码" maxlength="6">
-            </div>
-            <button class="btn-primary" id="login-btn-verify" data-i18n="verifyAndLogin">验证并登录</button>
-            <button class="btn-secondary" id="login-btn-resend-code" style="display: none;" disabled>重新发送 (60s)</button>
-          </div>
-        </div>
-        
-        <!-- 分割线 -->
-        <div class="divider">
-          <span data-i18n="orText">或</span>
-        </div>
-        
-        <!-- OAuth 登录 -->
-        <div class="oauth-buttons">
-          <button class="btn-oauth btn-google" id="login-btn-google">
-            <span class="oauth-icon">G</span>
-            <span data-i18n="loginWithGoogle">使用 Google 账号登录</span>
-          </button>
-          <button class="btn-oauth btn-microsoft" id="login-btn-microsoft">
-            <span class="oauth-icon">M</span>
-            <span data-i18n="loginWithMicrosoft">使用 Microsoft 账号登录</span>
-          </button>
-        </div>
-        
-        <!-- 跳过登录 -->
-        <div class="skip-section">
-          <button class="btn-link" id="login-btn-skip" data-i18n="skipForNow">暂时跳过</button>
-        </div>
-        
-        <!-- 状态消息 -->
-        <div class="status-message" id="login-status-message"></div>
-      </div>
-    </div>
   </div>
 
   <script type="module" src="../js/settings.js"></script>

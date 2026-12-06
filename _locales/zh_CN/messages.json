@@ -1,51 +1,93 @@
 {
-  "extName": {
-    "message": "MyTabSearch - 搜索并在多个打开的浏览器标签页之间快捷切换",
-    "description": "The display name for the extension"
+  "about": {
+    "message": "关于",
+    "description": "About section title"
   },
-  "extDescription": {
-    "message": "搜索并在多个打开的浏览器标签页之间快捷切换，无需使用鼠标即可完成。",
-    "description": "The description for the extension"
+  "aboutDescription": {
+    "message": "MyTabSearch是一个Chrome扩展，帮助您快速搜索和切换打开的标签页。通过简单的键盘快捷键，您可以访问所有打开的标签页并在几秒钟内找到所需的标签页。",
+    "description": "Description text for the about page"
   },
-  "prevTabDesc": {
-    "message": "切换到前一个已激活的标签页",
-    "description": "Description for the previous tab command"
+  "aboutTitle": {
+    "message": "MyTabSearch - 关于",
+    "description": "Title for the about page"
   },
-  "searchPlaceholder": {
-    "message": "搜索已打开的标签页...",
-    "description": "Placeholder text for the search input"
+  "agreeTermsPrivacy": {
+    "message": "登录即表示同意",
+    "description": "Terms and privacy prefix"
+  },
+  "alreadyLoggedIn": {
+    "message": "您已登录，正在跳转...",
+    "description": "Message when user already logged in"
+  },
+  "andText": {
+    "message": "和",
+    "description": "And text for connecting terms and privacy"
   },
   "ariaLabelSearch": {
     "message": "搜索已打开的标签页",
     "description": "ARIA label for the search input"
   },
-  "loadingText": {
-    "message": "加载中...",
-    "description": "Text shown while loading tabs"
+  "authPageSubtitle": {
+    "message": "登录以同步您的标签页和数据",
+    "description": "Auth page subtitle"
   },
-  "tabCount": {
-    "message": "$COUNT$ Tabs",
-    "description": "Text showing the number of tabs, $COUNT$ will be replaced with the actual number",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "25"
-      }
-    }
+  "authPageTitle": {
+    "message": "账户登录 - MyTabSearch",
+    "description": "Auth page title"
+  },
+  "authTip": {
+    "message": "未注册的手机号将自动创建账户",
+    "description": "Auth tip text"
+  },
+  "backupCancelBtn": "取消",
+  "backupExported": "备份已导出：$1",
+  "backupExportedClipboard": "备份内容已复制到剪贴板",
+  "backupImportConfirmHint": "检测到本机已有数据，请选择导入方式：",
+  "backupImportConfirmTitle": "导入恢复",
+  "backupImported": "恢复成功",
+  "backupInvalid": "备份文件不是有效的 JSON，导入已中止",
+  "backupMergeBtn": "合并",
+  "backupMergeTip": "将备份中的标签合并进本机，冲突以较新为准",
+  "backupMerged": "合并完成，新增 $1 个标签",
+  "backupOverwriteBtn": "完全覆盖",
+  "backupOverwriteTip": "以备份文件整体替换本机数据，不可恢复",
+  "backupSettingsTitle": "数据备份",
+  "backupTipText": "将本机的固定标签与设置导出为 JSON 文件，或从备份文件恢复数据。备份不依赖云端，仅保存在您选择的本地路径。",
+  "btnSetupShortcut": {
+    "message": "设置键盘快捷键",
+    "description": "Button text to open shortcut settings"
+  },
+  "cancel": {
+    "message": "取消",
+    "description": "取消按钮文本"
+  },
+  "cancelLongTermFailed": {
+    "message": "取消长期固定失败",
+    "description": "Toast message when cancel long term pinned failed"
+  },
+  "cancelLongTermPinned": {
+    "message": "取消长期固定",
+    "description": "Tooltip for cancel long term pinned button"
+  },
+  "cancelLongTermSuccess": {
+    "message": "已取消长期固定",
+    "description": "Toast message when cancel long term pinned success"
+  },
+  "chineseOption": {
+    "message": "中文",
+    "description": "Option for Chinese in language dropdown"
+  },
+  "chromeBrowserName": {
+    "message": "Chrome",
+    "description": "Chrome browser name"
+  },
+  "chromeStoreName": {
+    "message": "Chrome 网上应用店",
+    "description": "Chrome Web Store 名称"
   },
   "closeTab": {
     "message": "关闭标签页",
     "description": "Tooltip for the close tab button"
-  },
-  "errorGetTabInfo": {
-    "message": "获取标签页信息失败: $ERROR$",
-    "description": "Error message when failing to get tab info, $ERROR$ will be replaced with the error message",
-    "placeholders": {
-      "error": {
-        "content": "$1",
-        "example": "标签页未找到"
-      }
-    }
   },
   "closeTabFailed": {
     "message": "关闭标签页失败: $ERROR$",
@@ -57,641 +99,73 @@
       }
     }
   },
-  "notificationTitle": {
-    "message": "标签页搜索",
-    "description": "Title for notifications"
-  },
-  "noPrevTab": {
-    "message": "没有可切换的上一个标签页",
-    "description": "Message shown when there's no previous tab to switch to"
-  },
-  "invalidTabId": {
-    "message": "无效的标签页ID",
-    "description": "Message shown when tab ID is invalid"
-  },
-  "aboutTitle": {
-    "message": "MyTabSearch - 关于",
-    "description": "Title for the about page"
-  },
-  "settingsTitle": {
-    "message": "MyTabSearch - 设置",
-    "description": "Title for the settings page"
-  },
-  "languageLabel": {
-    "message": "选择语言:",
-    "description": "Label for the language selection dropdown"
-  },
-  "englishOption": {
-    "message": "英语",
-    "description": "Option for English in language dropdown"
-  },
-  "chineseOption": {
-    "message": "中文",
-    "description": "Option for Chinese in language dropdown"
-  },
-  "simplifiedChineseOption": {
-    "message": "简体中文",
-    "description": "Option for Simplified Chinese in language dropdown"
-  },
-  "errorSavingSettings": {
-    "message": "保存设置时出错: ",
-    "description": "Prefix for error message when saving settings fails"
-  },
-  "settingsSaved": {
-    "message": "设置保存成功！",
-    "description": "Confirmation message when settings are saved successfully"
-  },
-  "accountInfo": {
-    "message": "账户信息",
-    "description": "Account information section title"
-  },
-  "deviceManagement": {
-    "message": "设备管理",
-    "description": "Device management section title"
-  },
-  "languageSettings": {
-    "message": "语言设置",
-    "description": "Language settings section title"
-  },
-  "about": {
-    "message": "关于",
-    "description": "About section title"
-  },
-  "logout": {
-    "message": "退出登录",
-    "description": "Logout button text"
-  },
-  "selectLanguage": {
-    "message": "选择语言:",
-    "description": "Language selection label"
-  },
-  "notLoggedIn": {
-    "message": "未登录",
-    "description": "Not logged in status"
-  },
-  "loginSuccess": {
-    "message": "登录成功",
-    "description": "Success message after login"
-  },
-  "versionLabel": {
-    "message": "版本:",
-    "description": "Label for version information"
-  },
-  "aboutDescription": {
-    "message": "MyTabSearch是一个Chrome扩展，帮助您快速搜索和切换打开的标签页。通过简单的键盘快捷键，您可以访问所有打开的标签页并在几秒钟内找到所需的标签页。",
-    "description": "Description text for the about page"
-  },
-  "featuresHeading": {
-    "message": "功能特性:",
-    "description": "Heading for the features section on the about page"
-  },
-  "featureSearchTabs": {
-    "message": "快速搜索所有打开的标签页",
-    "description": "Description of the search tabs feature"
-  },
-  "featureKeyboardNav": {
-    "message": "支持键盘导航",
-    "description": "Description of the keyboard navigation feature"
-  },
-  "featureOneClickSwitch": {
-    "message": "一键标签页切换",
-    "description": "Description of the one-click switching feature"
-  },
-  "featureCloseFromResults": {
-    "message": "直接从搜索结果关闭标签页",
-    "description": "Description of the close from results feature"
-  },
-  "featureSwitchPrevious": {
-    "message": "支持切换到上一个标签页",
-    "description": "Description of the previous tab switching feature"
-  },
-  "featureRememberState": {
-    "message": "记住最后活动标签页状态",
-    "description": "Description of the state remembering feature"
-  },
-  "shortcutsHeading": {
-    "message": "快捷键:",
-    "description": "Heading for the shortcuts section on the about page"
-  },
-  "openPopupText": {
-    "message": "打开标签页搜索弹出窗口",
-    "description": "Description for the popup opening shortcut"
-  },
-  "switchPrevText": {
-    "message": "切换到上一个标签页",
-    "description": "Description for the previous tab switching shortcut"
-  },
-  "navResultsText": {
-    "message": "在搜索结果中导航",
-    "description": "Description for the navigation shortcut"
-  },
-  "switchSelectedText": {
-    "message": "切换到选定的标签页",
-    "description": "Description for the selection switching shortcut"
-  },
   "closeTabText": {
     "message": "关闭选定的标签页",
     "description": "Description for the tab closing shortcut"
-  },
-  "usageTipsHeading": {
-    "message": "使用技巧:",
-    "description": "Heading for the usage tips section on the about page"
-  },
-  "tipShortcutKey": {
-    "message": "调出标签页列表的快捷键是 Alt+Q。",
-    "description": "Tip about the main shortcut key"
-  },
-  "tipPrevTabShortcut": {
-    "message": "快速切换到之前打开标签页的快捷键是 Alt+W。",
-    "description": "Tip about the previous tab shortcut key"
-  },
-  "tipShortcutConflict": {
-    "message": "如果默认快捷键无法正常工作，可能是按键冲突导致的。您可以在 chrome://extensions/shortcuts 中手动调整。",
-    "description": "Tip about shortcut conflicts"
-  },
-  "tipPinExtension": {
-    "message": "为获得更流畅的用户体验，建议在安装后直接将扩展固定到浏览器工具栏。",
-    "description": "Tip about pinning the extension"
-  },
-  "madeWithLove": {
-    "message": "用心制作，带来更好的浏览体验",
-    "description": "Text in the footer of the about page"
-  },
-  "copyrightText": {
-    "message": "© 2026 MyTabSearch。保留所有权利。",
-    "description": "Copyright text for the about page"
-  },
-  "pinnedTabsDesc": {
-    "message": "打开固定标签页列表",
-    "description": "Description for the pinned tabs command"
-  },
-  "shortcutSetupTitle": {
-    "message": "键盘快捷键设置",
-    "description": "Title for the shortcut setup section"
-  },
-  "shortcutSetupDesc": {
-    "message": "由于Chrome的安全限制，安装后需要手动确认键盘快捷键。点击下方按钮进行设置：",
-    "description": "Description for the shortcut setup section"
-  },
-  "btnSetupShortcut": {
-    "message": "设置键盘快捷键",
-    "description": "Button text to open shortcut settings"
-  },
-  "openPinnedTabsText": {
-    "message": "打开固定标签页列表",
-    "description": "Description for the pinned tabs shortcut"
-  },
-  "pinnedTabsLimit": {
-    "message": "固定标签页数量已达上限（最多$count$个）",
-    "description": "Message shown when trying to pin more than the limit, $count$ will be replaced with the actual limit",
-    "placeholders": {
-      "count": {
-        "content": "$1",
-        "example": "5"
-      }
-    }
-  },
-  "pinnedTabsLimitUnverified": {
-    "message": "固定标签页数量已达上限（最多5个）~ 快去完成邮箱验证，解锁更多功能吧！",
-    "description": "Toast message when unverified user reaches pinned tabs limit"
-  },
-  "pinnedTabsLimitExpired": {
-    "message": "固定标签页数量已达上限（最多5个）~ 体验期已结束，升级VIP会员即可继续使用更多功能哦！",
-    "description": "Toast message when expired trial non-VIP user reaches pinned tabs limit"
-  },
-  "pinnedTabsLimitNoTrial": {
-    "message": "固定标签页数量已达上限（最多5个）~ 升级VIP会员即可继续使用更多功能！",
-    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
-  },
-  "pinTab": {
-    "message": "固定标签页",
-    "description": "Tooltip for the pin tab button"
-  },
-  "unpinTab": {
-    "message": "取消固定标签页",
-    "description": "Tooltip for the unpin tab button"
-  },
-  "menuLabel": {
-    "message": "菜单",
-    "description": "Tooltip for the menu button"
-  },
-  "pinToFavorites": {
-    "message": "固定到常用列表",
-    "description": "Tooltip for the pin to favorites button"
-  },
-  "pinnedTabsTitle": {
-    "message": "固定的TabList",
-    "description": "Title for the pinned tabs list"
-  },
-  "noPinnedTabs": {
-    "message": "暂无固定标签页",
-    "description": "Message shown when there are no pinned tabs"
-  },
-  "pinTabsHint": {
-    "message": "使用 Alt+Q 打开搜索并固定标签页",
-    "description": "Hint text for how to pin tabs"
-  },
-  "longTermPinnedNeedLogin": {
-    "message": "请先注册/登录账号，即可使用长期固定功能",
-    "description": "Toast message when user not logged in"
-  },
-  "longTermPinnedNeedVip": {
-    "message": "您的体验期已结束，续费VIP会员后即可继续使用长期固定功能",
-    "description": "Toast message when trial expired"
-  },
-  "longTermPinnedFailed": {
-    "message": "操作失败，请稍后重试",
-    "description": "Toast message when long term pinned failed"
-  },
-  "longTermPinnedSuccess": {
-    "message": "已设为长期固定",
-    "description": "Toast message when long term pinned success"
-  },
-  "cancelLongTermSuccess": {
-    "message": "已取消长期固定",
-    "description": "Toast message when cancel long term pinned success"
-  },
-  "cancelLongTermFailed": {
-    "message": "取消长期固定失败",
-    "description": "Toast message when cancel long term pinned failed"
-  },
-  "setLongTermPinned": {
-    "message": "设为长期固定",
-    "description": "Tooltip for set long term pinned button"
-  },
-  "cancelLongTermPinned": {
-    "message": "取消长期固定",
-    "description": "Tooltip for cancel long term pinned button"
-  },
-  "pinnedTabsLimitReached": {
-    "message": "固定Tab数量已达上限",
-    "description": "Toast message when pinned tabs limit reached"
-  },
-  "longTermPinnedLimitReached": {
-    "message": "长期固定标签页数量已达上限，升级VIP可解锁更多",
-    "description": "Toast message when long term pinned limit reached"
-  },
-  "longTermPinnedLimitUnverified": {
-    "message": "长期固定标签页数量已达上限（最多5个）~ 快去完成邮箱验证，解锁更多功能吧！",
-    "description": "Toast message when unverified user reaches long term pinned limit"
-  },
-  "longTermPinnedRequireVerification": {
-    "message": "长期固定功能需要完成邮箱验证后才能使用哦！",
-    "description": "Toast message when unverified user tries to use long term pinned feature"
-  },
-  "longTermPinnedLimitExpired": {
-    "message": "长期固定标签页数量已达上限（最多5个）~ 体验期已结束，升级VIP会员即可继续使用更多功能哦！",
-    "description": "Toast message when expired trial non-VIP user reaches long term pinned limit"
-  },
-  "longTermPinnedLimitNoTrial": {
-    "message": "长期固定标签页数量已达上限（最多5个）~ 升级VIP会员即可继续使用更多功能！",
-    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
-  },
-  "tabPinned": {
-    "message": "标签页已固定",
-    "description": "Toast message when tab is pinned"
-  },
-  "tabUnpinned": {
-    "message": "已取消固定",
-    "description": "Toast message when tab is unpinned"
-  },
-  "tabClosed": {
-    "message": "标签页已关闭",
-    "description": "Toast message when tab is closed"
-  },
-  "emailRequired": {
-    "message": "请输入有效的邮箱地址",
-    "description": "Validation message for email input"
-  },
-  "verificationCodeSent": {
-    "message": "验证码已发送到您的邮箱",
-    "description": "Success message after sending verification code"
-  },
-  "sendFailed": {
-    "message": "发送失败，请稍后重试",
-    "description": "Error message when sending failed"
-  },
-  "networkError": {
-    "message": "网络错误，请稍后重试",
-    "description": "Error message for network issues"
-  },
-  "codeRequired": {
-    "message": "请输入6位验证码",
-    "description": "Validation message for verification code"
   },
   "codeError": {
     "message": "验证码错误",
     "description": "Error message for wrong verification code"
   },
-  "oauthComingSoon": {
-    "message": "OAuth 登录即将上线",
-    "description": "Message for OAuth not implemented"
+  "codePlaceholder": {
+    "message": "6位验证码",
+    "description": "Code input placeholder"
+  },
+  "codeRequired": {
+    "message": "请输入6位验证码",
+    "description": "Validation message for verification code"
+  },
+  "copyrightText": {
+    "message": "© 2026 MyTabSearch。保留所有权利。",
+    "description": "Copyright text for the about page"
   },
   "countdownResend": {
     "message": "秒后重发",
     "description": "Countdown button text"
   },
-  "resendCode": {
-    "message": "重新发送",
-    "description": "Button text to resend code"
-  },
-  "resendCountdown": {
-    "message": "重新发送 ({seconds}s)",
-    "description": "Button text during countdown"
-  },
-  "waitForResend": {
-    "message": "请等待 {seconds} 秒后重新发送",
-    "description": "Message when user tries to resend during countdown"
-  },
-  "sendCode": {
-    "message": "发送验证码",
-    "description": "Button text to send code"
-  },
-  "alreadyLoggedIn": {
-    "message": "您已登录，正在跳转...",
-    "description": "Message when user already logged in"
-  },
-  "verifyAndLogin": {
-    "message": "验证并登录",
-    "description": "Button text for verify and login"
-  },
-  "sending": {
-    "message": "发送中...",
-    "description": "Button text when sending"
-  },
-  "verifying": {
-    "message": "验证中...",
-    "description": "Button text when verifying"
-  },
-  "loginFailed": {
-    "message": "验证失败",
-    "description": "Error message when login failed"
-  },
-  "oauthNotAvailable": {
-    "message": "登录功能开发中...",
-    "description": "Message when OAuth not available"
-  },
-  "deviceRemoved": {
-    "message": "设备已移除",
-    "description": "Success message when device removed"
-  },
-  "removeDeviceFailed": {
-    "message": "移除设备失败",
-    "description": "Error message when remove device failed"
-  },
-  "logoutSuccess": {
-    "message": "已退出登录",
-    "description": "Success message after logout"
-  },
-  "logoutFailed": {
-    "message": "退出登录失败",
-    "description": "Error message when logout failed"
-  },
-  "trialExtended": {
-    "message": "体验期已延展",
-    "description": "Success message when trial extended"
-  },
-  "trialExtendFailed": {
-    "message": "体验期延展失败",
-    "description": "Error message when trial extend failed"
-  },
-  "loadSettingsFailed": {
-    "message": "加载设置失败",
-    "description": "Error message when load settings failed"
-  },
-  "setLongTermFailed": {
-    "message": "设置长期固定失败",
-    "description": "Toast message when set long term failed"
-  },
-  "loginTitle": {
-    "message": "登录 - MyTabSearch",
-    "description": "Login page title"
-  },
-  "loginSubtitle": {
-    "message": "登录以解锁更多功能",
-    "description": "Login page subtitle"
-  },
-  "emailLoginTitle": {
-    "message": "邮箱登录",
-    "description": "Email login section title"
-  },
-  "enterEmailPlaceholder": {
-    "message": "请输入邮箱地址",
-    "description": "Email input placeholder"
-  },
-  "enterCodePlaceholder": {
-    "message": "请输入验证码",
-    "description": "Code input placeholder"
-  },
-  "orText": {
-    "message": "或",
-    "description": "Divider text"
-  },
-  "oauthLoginTitle": {
-    "message": "第三方账号登录",
-    "description": "OAuth login section title"
-  },
-  "loginWithGoogle": {
-    "message": "使用 Google 账号登录",
-    "description": "Google login button text"
-  },
-  "loginWithMicrosoft": {
-    "message": "使用 Microsoft 账号登录",
-    "description": "Microsoft login button text"
-  },
-  "microsoftLoginDeveloping": {
-    "message": "目前正在火速开发设计实现中，请耐心等待",
-    "description": "Message when Microsoft login is not implemented yet"
-  },
-  "skipForNow": {
-    "message": "暂时跳过",
-    "description": "Skip button text"
-  },
-  "accountInfoTitle": {
-    "message": "账户信息",
-    "description": "Account info section title"
-  },
-  "vipStatusLabel": {
-    "message": "VIP状态:",
-    "description": "VIP status label"
-  },
-  "vipExpiresLabel": {
-    "message": "到期时间:",
-    "description": "VIP expires label"
-  },
-  "trialRemainingLabel": {
-    "message": "体验期剩余:",
-    "description": "Trial remaining label"
-  },
-  "extendTrial": {
-    "message": "延展体验期",
-    "description": "Extend trial button text"
-  },
-  "trialExpired": {
-    "message": "体验期已结束",
-    "description": "Trial expired status text"
-  },
-  "trialDaysLeft": {
-    "message": "体验期剩余 $days$ 天",
-    "description": "Trial days left message, $days$ will be replaced with number of days",
-    "placeholders": {
-      "days": {
-        "content": "$1",
-        "example": "7"
-      }
-    }
-  },
-  "promotionPeriodMessage": {
-    "message": "✨应用推广试用期，全功能免费使用，欢迎提供宝贵的使用体验反馈🎯😄",
-    "description": "Message shown during promotion period when trial is disabled"
-  },
-  "loginOrRegister": {
-    "message": "登录 / 注册",
-    "description": "Login or register button text"
-  },
-  "deviceManagementTitle": {
-    "message": "设备管理",
-    "description": "Device management section title"
-  },
-  "languageSettingsTitle": {
-    "message": "语言设置",
-    "description": "Language settings section title"
-  },
-  "themeSettingsTitle": {
-    "message": "主题设置",
-    "description": "Theme settings section title"
-  },
-  "lightThemeLabel": {
-    "message": "浅色主题",
-    "description": "Light theme label"
-  },
   "darkThemeLabel": {
     "message": "深色主题",
     "description": "Dark theme label"
   },
-  "featureRequireVerification": {
-    "message": "请先完成邮箱验证才能使用此功能",
-    "description": "Generic message when a feature requires email verification"
+  "dragDisabledWhileSearch": {
+    "message": "搜索状态下不支持拖动排序",
+    "description": "Toast when dragging in search mode"
   },
-  "selectLanguageLabel": {
-    "message": "选择语言:",
-    "description": "Select language label"
+  "dragToReorder": {
+    "message": "拖动调整排序",
+    "description": "Tooltip for drag handle"
   },
-  "authPageTitle": {
-    "message": "账户登录 - MyTabSearch",
-    "description": "Auth page title"
+  "edgeBrowserName": {
+    "message": "Edge",
+    "description": "Edge browser name"
   },
-  "authPageSubtitle": {
-    "message": "登录以同步您的标签页和数据",
-    "description": "Auth page subtitle"
+  "edgeStoreName": {
+    "message": "Microsoft Edge 加载项",
+    "description": "Microsoft Edge Add-ons 名称"
   },
   "emailAddressLabel": {
     "message": "邮箱地址",
     "description": "Email address label"
   },
-  "verificationCodeLabel": {
-    "message": "验证码",
-    "description": "Verification code label"
+  "emailLoginTitle": {
+    "message": "邮箱登录",
+    "description": "Email login section title"
   },
-  "codePlaceholder": {
-    "message": "6位验证码",
+  "emailRequired": {
+    "message": "请输入有效的邮箱地址",
+    "description": "Validation message for email input"
+  },
+  "englishOption": {
+    "message": "英语",
+    "description": "Option for English in language dropdown"
+  },
+  "enterCodePlaceholder": {
+    "message": "请输入验证码",
     "description": "Code input placeholder"
   },
-  "authTip": {
-    "message": "未注册的手机号将自动创建账户",
-    "description": "Auth tip text"
-  },
-  "agreeTermsPrivacy": {
-    "message": "登录即表示同意",
-    "description": "Terms and privacy prefix"
-  },
-  "termsOfService": {
-    "message": "服务条款",
-    "description": "Terms of service link"
-  },
-  "privacyPolicy": {
-    "message": "隐私政策",
-    "description": "Privacy policy link"
-  },
-  "search": {
-    "message": "搜索",
-    "description": "Search alt text"
-  },
-  "searchPinnedTabs": {
-    "message": "搜索已固定的标签页...",
-    "description": "Placeholder text for the pinned tabs search input"
-  },
-  "searchPinnedTabsAria": {
-    "message": "搜索已固定的标签页",
-    "description": "ARIA label for the pinned tabs search input"
-  },
-  "andText": {
-    "message": "和",
-    "description": "And text for connecting terms and privacy"
-  },
-  "searchRuleSettingsTitle": {
-    "message": "搜索规则设置",
-    "description": "Title for search rule settings section"
-  },
-  "selectSearchMatchModeLabel": {
-    "message": "选择搜索匹配模式:",
-    "description": "Label for search match mode selection"
-  },
-  "mode1Title": {
-    "message": "模式1：标题关键字快速匹配",
-    "description": "Mode 1: Title keyword fast match (default)"
-  },
-  "mode2Title": {
-    "message": "模式2：标题子序列匹配",
-    "description": "Mode 2: Title subsequence match"
-  },
-  "mode3Title": {
-    "message": "模式3：标题关键字快速匹配+网页内容匹配",
-    "description": "Mode 3: Title keyword fast match + page content match"
-  },
-  "mode4Title": {
-    "message": "模式4：标题子序列匹配+网页内容匹配",
-    "description": "Mode 4: Title subsequence + page content match"
-  },
-  "searchMatchModeDesc": {
-    "message": "不同的搜索模式会影响标签页的匹配规则和排序方式",
-    "description": "Description for search match mode settings"
-  },
-  "searchMatchModeVIPRequired": {
-    "message": "该模式需要VIP身份或体验期用户才能使用",
-    "description": "Message when VIP required for search match mode"
-  },
-  "searchMatchModeDeveloping": {
-    "message": "功能持续迭代开发中，敬请期待！",
-    "description": "Message when feature is developing"
-  },
-  "keyboardShortcutsTitle": {
-    "message": "快捷键设置",
-    "description": "Keyboard shortcuts settings section title"
-  },
-  "shortcutTipText": {
-    "message": "由于Chrome的安全限制，安装后需要手动确认键盘快捷键。点击下方按钮进行设置：",
-    "description": "Tip text for keyboard shortcuts setup"
-  },
-  "shortcutOpenPopupKeyDesc": {
-    "message": "Open tab search",
-    "description": "Open popup shortcut description"
-  },
-  "shortcutPrevTabKeyDesc": {
-    "message": "Switch to previous tab",
-    "description": "Previous tab shortcut description"
-  },
-  "shortcutPinnedTabsKeyDesc": {
-    "message": "Open pinned tabs",
-    "description": "Open pinned tabs shortcut description"
-  },
-  "setupShortcutsBtn": {
-    "message": "设置快捷键",
-    "description": "Setup shortcuts button text"
-  },
-  "firstSyncCompleted": {
-    "message": "已完成初次数据同步，已同步固定标签页数据",
-    "description": "Toast message when first sync is completed with data pulled from server"
+  "enterEmailPlaceholder": {
+    "message": "请输入邮箱地址",
+    "description": "Email input placeholder"
   },
   "errorCode1001": {
     "message": "今日验证码发送已达上限（10次），请明天再来吧",
@@ -713,13 +187,112 @@
     "message": "验证码无效或已过期",
     "description": "Error message for invalid verification code"
   },
-  "helpTitle": {
-    "message": "快速上手 - MyTabSearch",
-    "description": "Help page title"
+  "errorGetTabInfo": {
+    "message": "获取标签页信息失败: $ERROR$",
+    "description": "Error message when failing to get tab info, $ERROR$ will be replaced with the error message",
+    "placeholders": {
+      "error": {
+        "content": "$1",
+        "example": "标签页未找到"
+      }
+    }
   },
-  "helpStep1Title": {
-    "message": "🔍 快速搜索跳转",
-    "description": "Step 1 title"
+  "errorSavingSettings": {
+    "message": "保存设置时出错: ",
+    "description": "Prefix for error message when saving settings fails"
+  },
+  "exportBackupBtn": "导出备份",
+  "extDescription": {
+    "message": "搜索并在多个打开的浏览器标签页之间快捷切换，无需使用鼠标即可完成。",
+    "description": "The description for the extension"
+  },
+  "extName": {
+    "message": "MyTabSearch - 搜索并在多个打开的浏览器标签页之间快捷切换",
+    "description": "The display name for the extension"
+  },
+  "extendTrial": {
+    "message": "延展体验期",
+    "description": "Extend trial button text"
+  },
+  "featureCloseFromResults": {
+    "message": "直接从搜索结果关闭标签页",
+    "description": "Description of the close from results feature"
+  },
+  "featureKeyboardNav": {
+    "message": "支持键盘导航",
+    "description": "Description of the keyboard navigation feature"
+  },
+  "featureOneClickSwitch": {
+    "message": "一键标签页切换",
+    "description": "Description of the one-click switching feature"
+  },
+  "featureRememberState": {
+    "message": "记住最后活动标签页状态",
+    "description": "Description of the state remembering feature"
+  },
+  "featureRequireVerification": {
+    "message": "请先完成邮箱验证才能使用此功能",
+    "description": "Generic message when a feature requires email verification"
+  },
+  "featureSearchTabs": {
+    "message": "快速搜索所有打开的标签页",
+    "description": "Description of the search tabs feature"
+  },
+  "featureSwitchPrevious": {
+    "message": "支持切换到上一个标签页",
+    "description": "Description of the previous tab switching feature"
+  },
+  "featuresHeading": {
+    "message": "功能特性:",
+    "description": "Heading for the features section on the about page"
+  },
+  "firstSyncCompleted": {
+    "message": "已完成初次数据同步，已同步固定标签页数据",
+    "description": "Toast message when first sync is completed with data pulled from server"
+  },
+  "helpBtnNext": {
+    "message": "下一步",
+    "description": "Next button"
+  },
+  "helpBtnPrev": {
+    "message": "上一步",
+    "description": "Previous button"
+  },
+  "helpBtnSetupShortcuts": {
+    "message": "立即设置快捷键",
+    "description": "Setup shortcuts button"
+  },
+  "helpBtnStart": {
+    "message": "开始使用",
+    "description": "Start using button"
+  },
+  "helpDemoPin": {
+    "message": "点击固定图标 → 显示在固定列表",
+    "description": "Demo text for pin feature"
+  },
+  "helpDemoSearch": {
+    "message": "Alt+Q 打开 → 输入关键词 → Enter 切换",
+    "description": "Demo text for search feature"
+  },
+  "helpDemoSwitch": {
+    "message": "按 Alt+W 快速切换到上一个标签页",
+    "description": "Demo text for switch feature"
+  },
+  "helpShortcutsAltE": {
+    "message": "打开固定标签列表",
+    "description": "Alt+E shortcut description"
+  },
+  "helpShortcutsAltQ": {
+    "message": "打开标签页搜索",
+    "description": "Alt+Q shortcut description"
+  },
+  "helpShortcutsAltW": {
+    "message": "切换到上一个标签",
+    "description": "Alt+W shortcut description"
+  },
+  "helpShortcutsNeedSetup": {
+    "message": "需手动设置",
+    "description": "Manual setup required badge"
   },
   "helpStep1Desc": {
     "message": "Alt+Q 打开 → 输入关键词 → Enter 切换到目标标签",
@@ -733,13 +306,9 @@
     "message": "当打开很多标签页时，用搜索快速定位目标标签",
     "description": "Step 1 tip"
   },
-  "helpDemoSearch": {
-    "message": "Alt+Q 打开 → 输入关键词 → Enter 切换",
-    "description": "Demo text for search feature"
-  },
-  "helpStep2Title": {
-    "message": "⚡ 前后标签切换",
-    "description": "Step 2 title"
+  "helpStep1Title": {
+    "message": "🔍 快速搜索跳转",
+    "description": "Step 1 title"
   },
   "helpStep2Desc": {
     "message": "Alt+W 快速返回上一个浏览的标签页",
@@ -749,13 +318,9 @@
     "message": "类似 Alt+Tab 切换窗口的效果，但在标签页之间切换",
     "description": "Step 2 tip"
   },
-  "helpDemoSwitch": {
-    "message": "按 Alt+W 快速切换到上一个标签页",
-    "description": "Demo text for switch feature"
-  },
-  "helpStep3Title": {
-    "message": "⭐ 固定标签页列表",
-    "description": "Step 3 title"
+  "helpStep2Title": {
+    "message": "⚡ 前后标签切换",
+    "description": "Step 2 title"
   },
   "helpStep3Desc": {
     "message": "常用网页一键固定，关闭浏览器后再打开仍然保留",
@@ -769,13 +334,9 @@
     "message": "这是本扩展的核心亮点功能，区别于同类产品",
     "description": "Step 3 tip"
   },
-  "helpDemoPin": {
-    "message": "点击固定图标 → 显示在固定列表",
-    "description": "Demo text for pin feature"
-  },
-  "helpStep4Title": {
-    "message": "⚠️ 确认快捷键设置",
-    "description": "Step 4 title"
+  "helpStep3Title": {
+    "message": "⭐ 固定标签页列表",
+    "description": "Step 3 title"
   },
   "helpStep4Desc": {
     "message": "由于 Chrome 安全机制，快捷键需手动确认才能生效",
@@ -785,241 +346,264 @@
     "message": "请确保三个快捷键都已正确设置",
     "description": "Step 4 tip"
   },
-  "helpBtnPrev": {
-    "message": "上一步",
-    "description": "Previous button"
-  },
-  "helpBtnNext": {
-    "message": "下一步",
-    "description": "Next button"
-  },
-  "helpBtnSetupShortcuts": {
-    "message": "立即设置快捷键",
-    "description": "Setup shortcuts button"
-  },
-  "helpBtnStart": {
-    "message": "开始使用",
-    "description": "Start using button"
-  },
-  "helpShortcutsAltQ": {
-    "message": "打开标签页搜索",
-    "description": "Alt+Q shortcut description"
-  },
-  "helpShortcutsAltW": {
-    "message": "切换到上一个标签",
-    "description": "Alt+W shortcut description"
-  },
-  "helpShortcutsAltE": {
-    "message": "打开固定标签列表",
-    "description": "Alt+E shortcut description"
-  },
-  "helpShortcutsNeedSetup": {
-    "message": "需手动设置",
-    "description": "Manual setup required badge"
-  },
-  "tourStep1Title": {
-    "message": "🔍 快速搜索跳转",
-    "description": "Tour step 1 title"
-  },
-  "tourStep1Desc": {
-    "message": "按 Alt+Q 打开搜索框，输入关键词快速定位目标标签页，按 Enter 即可切换。",
-    "description": "Tour step 1 description"
-  },
-  "tourStep1Tip": {
-    "message": "💡 当打开很多标签页时，用搜索快速定位目标标签",
-    "description": "Tour step 1 tip"
-  },
-  "tourStep2Title": {
-    "message": "⚡ 前后标签切换",
-    "description": "Tour step 2 title"
-  },
-  "tourStep2Desc": {
-    "message": "按 Alt+W 快速返回上一个浏览的标签页，在两个标签页之间来回切换时非常方便。",
-    "description": "Tour step 2 description"
-  },
-  "tourStep2Tip": {
-    "message": "💡 类似 Alt+Tab 切换窗口的效果，但在标签页之间切换",
-    "description": "Tour step 2 tip"
-  },
-  "tourStep3Title": {
-    "message": "⭐ 固定标签页",
-    "description": "Tour step 3 title"
-  },
-  "tourStep3Desc": {
-    "message": "常用网页一键固定，关闭浏览器后再打开仍然保留。按 Alt+E 可快速打开固定列表。",
-    "description": "Tour step 3 description"
-  },
-  "tourStep3Tip": {
-    "message": "💡 这是本扩展的核心亮点功能，区别于同类产品",
-    "description": "Tour step 3 tip"
-  },
-  "tourStep4Title": {
-    "message": "📌 固定扩展图标",
-    "description": "Tour step 4 title"
-  },
-  "tourStep4Desc": {
-    "message": "将扩展图标固定到浏览器工具栏，方便随时使用。点击浏览器图标面盘上的“扩展程序”，找到 MyTabSearch，点击图钉固定。",
-    "description": "Tour step 4 description"
-  },
-  "tourStep4Tip": {
-    "message": "💡 固定后无需展开菜单即可快速访问扩展",
-    "description": "Tour step 4 tip"
-  },
-  "tourStep5Title": {
+  "helpStep4Title": {
     "message": "⚠️ 确认快捷键设置",
-    "description": "Tour step 5 title"
+    "description": "Step 4 title"
   },
-  "tourStep5Desc": {
-    "message": "由于 Chrome 安全机制，快捷键需手动确认才能生效。请确保以下快捷键已正确设置：",
-    "description": "Tour step 5 description"
+  "helpTitle": {
+    "message": "快速上手 - MyTabSearch",
+    "description": "Help page title"
   },
-  "tourStep5Tip": {
-    "message": "💡 建议立即设置快捷键以获得最佳体验",
-    "description": "Tour step 5 tip"
-  },
-  "tourShortcutOpenSearch": {
-    "message": "打开标签页搜索",
-    "description": "Shortcut description for Alt+Q"
-  },
-  "tourShortcutSwitchTab": {
-    "message": "切换到上一个标签",
-    "description": "Shortcut description for Alt+W"
-  },
-  "tourShortcutOpenPin": {
-    "message": "打开固定标签列表",
-    "description": "Shortcut description for Alt+E"
-  },
-  "tourBtnNext": {
-    "message": "下一步",
-    "description": "Next button in tour"
-  },
-  "tourBtnPrev": {
-    "message": "上一步",
-    "description": "Previous button in tour"
-  },
-  "tourBtnSkip": {
-    "message": "跳过",
-    "description": "Skip button in tour"
-  },
-  "tourBtnDone": {
-    "message": "完成",
-    "description": "Done button in tour"
-  },
-  "tourBtnSetupShortcuts": {
-    "message": "设置快捷键",
-    "description": "Setup shortcuts button in tour"
-  },
-  "oauthPermissionDenied": {
-    "message": "OAuth 登录需要额外权限授权。您可以使用邮箱验证码登录，同样安全便捷。",
-    "description": "OAuth 权限被拒绝时的提示"
-  },
-  "oauthStateInvalid": {
-    "message": "授权验证失败，请重试",
-    "description": "OAuth state 参数验证失败时的提示"
-  },
-  "oauthInvalidCode": {
-    "message": "无效的授权码",
-    "description": "授权码为空或类型错误"
-  },
-  "oauthCodeTooLong": {
-    "message": "授权码过长",
-    "description": "授权码超过最大长度限制"
-  },
-  "oauthInvalidRedirect": {
-    "message": "无效的重定向地址",
-    "description": "重定向地址为空或类型错误"
-  },
-  "oauthVerifying": {
-    "message": "正在验证授权...",
-    "description": "正在验证 OAuth 授权码"
-  },
-  "microsoftLoginFailed": {
-    "message": "Microsoft 登录验证失败",
-    "description": "Microsoft OAuth 登录验证失败"
-  },
-  "microsoftLoginRetry": {
-    "message": "Microsoft 登录验证失败，请重试",
-    "description": "Microsoft OAuth 登录验证失败，提示用户重试"
-  },
-  "oauthFailed": {
-    "message": "授权失败",
-    "description": "OAuth 授权失败"
-  },
-  "oauthAccessDenied": {
-    "message": "您取消了授权",
-    "description": "用户取消 OAuth 授权"
-  },
-  "oauthInvalidScope": {
-    "message": "权限请求无效",
-    "description": "OAuth scope 参数无效"
-  },
-  "oauthNoToken": {
-    "message": "未收到授权令牌",
-    "description": "OAuth 响应中没有收到令牌"
-  },
-  "oauthFailedRetry": {
-    "message": "授权失败，请重试",
-    "description": "OAuth 授权失败，提示用户重试"
-  },
-  "urlMatchTitle": {
-    "message": "找到相似页面",
-    "description": "URL 匹配确认弹窗标题"
-  },
-  "pinnedPage": {
-    "message": "固定的页面：",
-    "description": "固定页面标签"
-  },
-  "matchedPage": {
-    "message": "已打开的相似页面：",
-    "description": "匹配页面标签"
-  },
-  "multipleMatchesTitle": {
-    "message": "找到 {count} 个相似页面",
-    "description": "多候选匹配时弹窗标题，{count} 会被替换为数量"
-  },
-  "selectCandidate": {
-    "message": "相似页面（点击选择）：",
-    "description": "多候选列表标签"
-  },
-  "untitled": {
-    "message": "(无标题)",
-    "description": "tab 没有标题时的占位文本"
-  },
-  "matchRule": {
-    "message": "匹配规则：",
-    "description": "匹配规则标签"
-  },
-  "matchLevelExact": {
-    "message": "完全匹配",
-    "description": "匹配级别：完全匹配"
-  },
-  "matchLevelPath": {
-    "message": "路径匹配",
-    "description": "匹配级别：路径匹配"
-  },
-  "matchLevelParentPath": {
-    "message": "父路径匹配",
-    "description": "匹配级别：父路径匹配"
-  },
-  "matchLevelDomain": {
-    "message": "域名匹配",
-    "description": "匹配级别：域名匹配"
-  },
-  "updateAndJump": {
-    "message": "更新并跳转",
-    "description": "更新并跳转按钮文本"
+  "importBackupBtn": "导入恢复",
+  "invalidTabId": {
+    "message": "无效的标签页ID",
+    "description": "Message shown when tab ID is invalid"
   },
   "jumpOnly": {
     "message": "仅跳转（不更新）",
     "description": "仅跳转按钮文本"
   },
+  "keyboardShortcutsTitle": {
+    "message": "快捷键设置",
+    "description": "Keyboard shortcuts settings section title"
+  },
+  "languageLabel": {
+    "message": "选择语言:",
+    "description": "Label for the language selection dropdown"
+  },
+  "languageSettings": {
+    "message": "语言设置",
+    "description": "Language settings section title"
+  },
+  "languageSettingsTitle": {
+    "message": "语言设置",
+    "description": "Language settings section title"
+  },
+  "lightThemeLabel": {
+    "message": "浅色主题",
+    "description": "Light theme label"
+  },
+  "loadSettingsFailed": {
+    "message": "加载设置失败",
+    "description": "Error message when load settings failed"
+  },
+  "loadingText": {
+    "message": "加载中...",
+    "description": "Text shown while loading tabs"
+  },
+  "longTermPinnedFailed": {
+    "message": "操作失败，请稍后重试",
+    "description": "Toast message when long term pinned failed"
+  },
+  "longTermPinnedLimitExpired": {
+    "message": "长期固定标签页数量已达上限（最多5个）~ 体验期已结束，升级VIP会员即可继续使用更多功能哦！",
+    "description": "Toast message when expired trial non-VIP user reaches long term pinned limit"
+  },
+  "longTermPinnedLimitNoTrial": {
+    "message": "长期固定标签页数量已达上限（最多5个）~ 升级VIP会员即可继续使用更多功能！",
+    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
+  },
+  "longTermPinnedLimitReached": {
+    "message": "长期固定标签页数量已达上限，升级VIP可解锁更多",
+    "description": "Toast message when long term pinned limit reached"
+  },
+  "longTermPinnedLimitUnverified": {
+    "message": "长期固定标签页数量已达上限（最多5个）~ 快去完成邮箱验证，解锁更多功能吧！",
+    "description": "Toast message when unverified user reaches long term pinned limit"
+  },
+  "longTermPinnedNeedLogin": {
+    "message": "请先注册/登录账号，即可使用长期固定功能",
+    "description": "Toast message when user not logged in"
+  },
+  "longTermPinnedNeedVip": {
+    "message": "您的体验期已结束，续费VIP会员后即可继续使用长期固定功能",
+    "description": "Toast message when trial expired"
+  },
+  "longTermPinnedRequireVerification": {
+    "message": "长期固定功能需要完成邮箱验证后才能使用哦！",
+    "description": "Toast message when unverified user tries to use long term pinned feature"
+  },
+  "longTermPinnedSuccess": {
+    "message": "已设为长期固定",
+    "description": "Toast message when long term pinned success"
+  },
+  "madeWithLove": {
+    "message": "用心制作，带来更好的浏览体验",
+    "description": "Text in the footer of the about page"
+  },
+  "matchLevelDomain": {
+    "message": "域名匹配",
+    "description": "匹配级别：域名匹配"
+  },
+  "matchLevelExact": {
+    "message": "完全匹配",
+    "description": "匹配级别：完全匹配"
+  },
+  "matchLevelParentPath": {
+    "message": "父路径匹配",
+    "description": "匹配级别：父路径匹配"
+  },
+  "matchLevelPath": {
+    "message": "路径匹配",
+    "description": "匹配级别：路径匹配"
+  },
+  "matchRule": {
+    "message": "匹配规则：",
+    "description": "匹配规则标签"
+  },
+  "matchedPage": {
+    "message": "已打开的相似页面：",
+    "description": "匹配页面标签"
+  },
+  "menuLabel": {
+    "message": "菜单",
+    "description": "Tooltip for the menu button"
+  },
+  "mode1Title": {
+    "message": "模式1：标题关键字快速匹配",
+    "description": "Mode 1: Title keyword fast match (default)"
+  },
+  "mode2Title": {
+    "message": "模式2：标题子序列匹配",
+    "description": "Mode 2: Title subsequence match"
+  },
+  "mode3Title": {
+    "message": "模式3：标题关键字快速匹配+网页内容匹配",
+    "description": "Mode 3: Title keyword fast match + page content match"
+  },
+  "mode4Title": {
+    "message": "模式4：标题子序列匹配+网页内容匹配",
+    "description": "Mode 4: Title subsequence + page content match"
+  },
+  "multipleMatchesTitle": {
+    "message": "找到 {count} 个相似页面",
+    "description": "多候选匹配时弹窗标题，{count} 会被替换为数量"
+  },
+  "navResultsText": {
+    "message": "在搜索结果中导航",
+    "description": "Description for the navigation shortcut"
+  },
+  "networkError": {
+    "message": "网络错误，请稍后重试",
+    "description": "Error message for network issues"
+  },
+  "noPinnedTabs": {
+    "message": "暂无固定标签页",
+    "description": "Message shown when there are no pinned tabs"
+  },
+  "noPrevTab": {
+    "message": "没有可切换的上一个标签页",
+    "description": "Message shown when there's no previous tab to switch to"
+  },
+  "notLoggedIn": {
+    "message": "未登录",
+    "description": "Not logged in status"
+  },
+  "notificationTitle": {
+    "message": "标签页搜索",
+    "description": "Title for notifications"
+  },
   "openNew": {
     "message": "新页面打开",
     "description": "新页面打开按钮文本"
   },
-  "cancel": {
-    "message": "取消",
-    "description": "取消按钮文本"
+  "openPinnedTabsText": {
+    "message": "打开固定标签页列表",
+    "description": "Description for the pinned tabs shortcut"
+  },
+  "openPopupText": {
+    "message": "打开标签页搜索弹出窗口",
+    "description": "Description for the popup opening shortcut"
+  },
+  "operationFailed": {
+    "message": "操作失败，请重试",
+    "description": "Generic background operation failure"
+  },
+  "orText": {
+    "message": "或",
+    "description": "Divider text"
+  },
+  "orderUpdated": {
+    "message": "排序已更新",
+    "description": "Toast after reorder"
+  },
+  "pinTab": {
+    "message": "固定标签页",
+    "description": "Tooltip for the pin tab button"
+  },
+  "pinTabsHint": {
+    "message": "使用 Alt+Q 打开搜索并固定标签页",
+    "description": "Hint text for how to pin tabs"
+  },
+  "pinToFavorites": {
+    "message": "固定到常用列表",
+    "description": "Tooltip for the pin to favorites button"
+  },
+  "pinnedPage": {
+    "message": "固定的页面：",
+    "description": "固定页面标签"
+  },
+  "pinnedTabsDesc": {
+    "message": "打开固定标签页列表",
+    "description": "Description for the pinned tabs command"
+  },
+  "pinnedTabsLimit": {
+    "message": "固定标签页数量已达上限（最多$count$个）",
+    "description": "Message shown when trying to pin more than the limit, $count$ will be replaced with the actual limit",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "5"
+      }
+    }
+  },
+  "pinnedTabsLimitExpired": {
+    "message": "固定标签页数量已达上限（最多5个）~ 体验期已结束，升级VIP会员即可继续使用更多功能哦！",
+    "description": "Toast message when expired trial non-VIP user reaches pinned tabs limit"
+  },
+  "pinnedTabsLimitNoTrial": {
+    "message": "固定标签页数量已达上限（最多5个）~ 升级VIP会员即可继续使用更多功能！",
+    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
+  },
+  "pinnedTabsLimitReached": {
+    "message": "固定Tab数量已达上限",
+    "description": "Toast message when pinned tabs limit reached"
+  },
+  "pinnedTabsLimitUnverified": {
+    "message": "固定标签页数量已达上限（最多5个）~ 快去完成邮箱验证，解锁更多功能吧！",
+    "description": "Toast message when unverified user reaches pinned tabs limit"
+  },
+  "pinnedTabsTitle": {
+    "message": "固定的TabList",
+    "description": "Title for the pinned tabs list"
+  },
+  "prevTabDesc": {
+    "message": "切换到前一个已激活的标签页",
+    "description": "Description for the previous tab command"
+  },
+  "privacyPolicy": {
+    "message": "隐私政策",
+    "description": "Privacy policy link"
+  },
+  "promotionPeriodMessage": {
+    "message": "✨应用推广试用期，全功能免费使用，欢迎提供宝贵的使用体验反馈🎯😄",
+    "description": "Message shown during promotion period when trial is disabled"
+  },
+  "recommendGoInstall": {
+    "message": "前往安装",
+    "description": "推荐模块安装按钮文本"
+  },
+  "recommendMyBetterHistoryDesc": {
+    "message": "MyBetterHistory 帮助你自动记录和快速回溯浏览历史，再也不怕找不到之前看过的网页。😄🎉",
+    "description": "推荐模块中 MyBetterHistory 的描述"
+  },
+  "recommendMyBetterHistoryName": {
+    "message": "MyBetterHistory",
+    "description": "推荐的扩展名称"
+  },
+  "recommendTitle": {
+    "message": "友情推荐",
+    "description": "友情推荐模块标题"
   },
   "refreshTab": {
     "message": "刷新此标签页",
@@ -1029,52 +613,322 @@
     "message": "刷新标签页失败",
     "description": "刷新标签页失败时的提示"
   },
-  "recommendTitle": {
-    "message": "友情推荐",
-    "description": "友情推荐模块标题"
+  "removeDeviceFailed": {
+    "message": "移除设备失败",
+    "description": "Error message when remove device failed"
   },
-  "recommendMyBetterHistoryName": {
-    "message": "MyBetterHistory",
-    "description": "推荐的扩展名称"
+  "resendCode": {
+    "message": "重新发送",
+    "description": "Button text to resend code"
   },
-  "recommendMyBetterHistoryDesc": {
-    "message": "MyBetterHistory 帮助你自动记录和快速回溯浏览历史，再也不怕找不到之前看过的网页。😄🎉",
-    "description": "推荐模块中 MyBetterHistory 的描述"
+  "resendCountdown": {
+    "message": "重新发送 ({seconds}s)",
+    "description": "Button text during countdown"
   },
-  "recommendGoInstall": {
-    "message": "前往安装",
-    "description": "推荐模块安装按钮文本"
+  "search": {
+    "message": "搜索",
+    "description": "Search alt text"
   },
-  "chromeStoreName": {
-    "message": "Chrome 网上应用店",
-    "description": "Chrome Web Store 名称"
+  "searchMatchModeDesc": {
+    "message": "不同的搜索模式会影响标签页的匹配规则和排序方式",
+    "description": "Description for search match mode settings"
   },
-  "edgeStoreName": {
-    "message": "Microsoft Edge 加载项",
-    "description": "Microsoft Edge Add-ons 名称"
+  "searchMatchModeDeveloping": {
+    "message": "功能持续迭代开发中，敬请期待！",
+    "description": "Message when feature is developing"
   },
-  "chromeBrowserName": {
-    "message": "Chrome",
-    "description": "Chrome browser name"
+  "searchMatchModeVIPRequired": {
+    "message": "该模式需要VIP身份或体验期用户才能使用",
+    "description": "Message when VIP required for search match mode"
   },
-  "edgeBrowserName": {
-    "message": "Edge",
-    "description": "Edge browser name"
+  "searchPinnedTabs": {
+    "message": "搜索已固定的标签页...",
+    "description": "Placeholder text for the pinned tabs search input"
   },
-  "dragToReorder": {
-    "message": "拖动调整排序",
-    "description": "Tooltip for drag handle"
+  "searchPinnedTabsAria": {
+    "message": "搜索已固定的标签页",
+    "description": "ARIA label for the pinned tabs search input"
   },
-  "orderUpdated": {
-    "message": "排序已更新",
-    "description": "Toast after reorder"
+  "searchPlaceholder": {
+    "message": "搜索已打开的标签页...",
+    "description": "Placeholder text for the search input"
   },
-  "dragDisabledWhileSearch": {
-    "message": "搜索状态下不支持拖动排序",
-    "description": "Toast when dragging in search mode"
+  "searchRuleSettingsTitle": {
+    "message": "搜索规则设置",
+    "description": "Title for search rule settings section"
   },
-  "operationFailed": {
-    "message": "操作失败，请重试",
-    "description": "Generic background operation failure"
+  "selectCandidate": {
+    "message": "相似页面（点击选择）：",
+    "description": "多候选列表标签"
+  },
+  "selectLanguage": {
+    "message": "选择语言:",
+    "description": "Language selection label"
+  },
+  "selectLanguageLabel": {
+    "message": "选择语言:",
+    "description": "Select language label"
+  },
+  "selectSearchMatchModeLabel": {
+    "message": "选择搜索匹配模式:",
+    "description": "Label for search match mode selection"
+  },
+  "sendCode": {
+    "message": "发送验证码",
+    "description": "Button text to send code"
+  },
+  "sendFailed": {
+    "message": "发送失败，请稍后重试",
+    "description": "Error message when sending failed"
+  },
+  "sending": {
+    "message": "发送中...",
+    "description": "Button text when sending"
+  },
+  "setLongTermFailed": {
+    "message": "设置长期固定失败",
+    "description": "Toast message when set long term failed"
+  },
+  "setLongTermPinned": {
+    "message": "设为长期固定",
+    "description": "Tooltip for set long term pinned button"
+  },
+  "settingsSaved": {
+    "message": "设置保存成功！",
+    "description": "Confirmation message when settings are saved successfully"
+  },
+  "settingsTitle": {
+    "message": "MyTabSearch - 设置",
+    "description": "Title for the settings page"
+  },
+  "setupShortcutsBtn": {
+    "message": "设置快捷键",
+    "description": "Setup shortcuts button text"
+  },
+  "shortcutOpenPopupKeyDesc": {
+    "message": "Open tab search",
+    "description": "Open popup shortcut description"
+  },
+  "shortcutPinnedTabsKeyDesc": {
+    "message": "Open pinned tabs",
+    "description": "Open pinned tabs shortcut description"
+  },
+  "shortcutPrevTabKeyDesc": {
+    "message": "Switch to previous tab",
+    "description": "Previous tab shortcut description"
+  },
+  "shortcutSetupDesc": {
+    "message": "由于Chrome的安全限制，安装后需要手动确认键盘快捷键。点击下方按钮进行设置：",
+    "description": "Description for the shortcut setup section"
+  },
+  "shortcutSetupTitle": {
+    "message": "键盘快捷键设置",
+    "description": "Title for the shortcut setup section"
+  },
+  "shortcutTipText": {
+    "message": "由于Chrome的安全限制，安装后需要手动确认键盘快捷键。点击下方按钮进行设置：",
+    "description": "Tip text for keyboard shortcuts setup"
+  },
+  "shortcutsHeading": {
+    "message": "快捷键:",
+    "description": "Heading for the shortcuts section on the about page"
+  },
+  "simplifiedChineseOption": {
+    "message": "简体中文",
+    "description": "Option for Simplified Chinese in language dropdown"
+  },
+  "skipForNow": {
+    "message": "暂时跳过",
+    "description": "Skip button text"
+  },
+  "switchPrevText": {
+    "message": "切换到上一个标签页",
+    "description": "Description for the previous tab switching shortcut"
+  },
+  "switchSelectedText": {
+    "message": "切换到选定的标签页",
+    "description": "Description for the selection switching shortcut"
+  },
+  "tabClosed": {
+    "message": "标签页已关闭",
+    "description": "Toast message when tab is closed"
+  },
+  "tabCount": {
+    "message": "$COUNT$ Tabs",
+    "description": "Text showing the number of tabs, $COUNT$ will be replaced with the actual number",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "25"
+      }
+    }
+  },
+  "tabPinned": {
+    "message": "标签页已固定",
+    "description": "Toast message when tab is pinned"
+  },
+  "tabUnpinned": {
+    "message": "已取消固定",
+    "description": "Toast message when tab is unpinned"
+  },
+  "termsOfService": {
+    "message": "服务条款",
+    "description": "Terms of service link"
+  },
+  "themeSettingsTitle": {
+    "message": "主题设置",
+    "description": "Theme settings section title"
+  },
+  "tipPinExtension": {
+    "message": "为获得更流畅的用户体验，建议在安装后直接将扩展固定到浏览器工具栏。",
+    "description": "Tip about pinning the extension"
+  },
+  "tipPrevTabShortcut": {
+    "message": "快速切换到之前打开标签页的快捷键是 Alt+W。",
+    "description": "Tip about the previous tab shortcut key"
+  },
+  "tipShortcutConflict": {
+    "message": "如果默认快捷键无法正常工作，可能是按键冲突导致的。您可以在 chrome://extensions/shortcuts 中手动调整。",
+    "description": "Tip about shortcut conflicts"
+  },
+  "tipShortcutKey": {
+    "message": "调出标签页列表的快捷键是 Alt+Q。",
+    "description": "Tip about the main shortcut key"
+  },
+  "tourBtnDone": {
+    "message": "完成",
+    "description": "Done button in tour"
+  },
+  "tourBtnNext": {
+    "message": "下一步",
+    "description": "Next button in tour"
+  },
+  "tourBtnPrev": {
+    "message": "上一步",
+    "description": "Previous button in tour"
+  },
+  "tourBtnSetupShortcuts": {
+    "message": "设置快捷键",
+    "description": "Setup shortcuts button in tour"
+  },
+  "tourBtnSkip": {
+    "message": "跳过",
+    "description": "Skip button in tour"
+  },
+  "tourShortcutOpenPin": {
+    "message": "打开固定标签列表",
+    "description": "Shortcut description for Alt+E"
+  },
+  "tourShortcutOpenSearch": {
+    "message": "打开标签页搜索",
+    "description": "Shortcut description for Alt+Q"
+  },
+  "tourShortcutSwitchTab": {
+    "message": "切换到上一个标签",
+    "description": "Shortcut description for Alt+W"
+  },
+  "tourStep1Desc": {
+    "message": "按 Alt+Q 打开搜索框，输入关键词快速定位目标标签页，按 Enter 即可切换。",
+    "description": "Tour step 1 description"
+  },
+  "tourStep1Tip": {
+    "message": "💡 当打开很多标签页时，用搜索快速定位目标标签",
+    "description": "Tour step 1 tip"
+  },
+  "tourStep1Title": {
+    "message": "🔍 快速搜索跳转",
+    "description": "Tour step 1 title"
+  },
+  "tourStep2Desc": {
+    "message": "按 Alt+W 快速返回上一个浏览的标签页，在两个标签页之间来回切换时非常方便。",
+    "description": "Tour step 2 description"
+  },
+  "tourStep2Tip": {
+    "message": "💡 类似 Alt+Tab 切换窗口的效果，但在标签页之间切换",
+    "description": "Tour step 2 tip"
+  },
+  "tourStep2Title": {
+    "message": "⚡ 前后标签切换",
+    "description": "Tour step 2 title"
+  },
+  "tourStep3Desc": {
+    "message": "常用网页一键固定，关闭浏览器后再打开仍然保留。按 Alt+E 可快速打开固定列表。",
+    "description": "Tour step 3 description"
+  },
+  "tourStep3Tip": {
+    "message": "💡 这是本扩展的核心亮点功能，区别于同类产品",
+    "description": "Tour step 3 tip"
+  },
+  "tourStep3Title": {
+    "message": "⭐ 固定标签页",
+    "description": "Tour step 3 title"
+  },
+  "tourStep4Desc": {
+    "message": "将扩展图标固定到浏览器工具栏，方便随时使用。点击浏览器图标面盘上的“扩展程序”，找到 MyTabSearch，点击图钉固定。",
+    "description": "Tour step 4 description"
+  },
+  "tourStep4Tip": {
+    "message": "💡 固定后无需展开菜单即可快速访问扩展",
+    "description": "Tour step 4 tip"
+  },
+  "tourStep4Title": {
+    "message": "📌 固定扩展图标",
+    "description": "Tour step 4 title"
+  },
+  "tourStep5Desc": {
+    "message": "由于 Chrome 安全机制，快捷键需手动确认才能生效。请确保以下快捷键已正确设置：",
+    "description": "Tour step 5 description"
+  },
+  "tourStep5Tip": {
+    "message": "💡 建议立即设置快捷键以获得最佳体验",
+    "description": "Tour step 5 tip"
+  },
+  "tourStep5Title": {
+    "message": "⚠️ 确认快捷键设置",
+    "description": "Tour step 5 title"
+  },
+  "unpinTab": {
+    "message": "取消固定标签页",
+    "description": "Tooltip for the unpin tab button"
+  },
+  "untitled": {
+    "message": "(无标题)",
+    "description": "tab 没有标题时的占位文本"
+  },
+  "updateAndJump": {
+    "message": "更新并跳转",
+    "description": "更新并跳转按钮文本"
+  },
+  "urlMatchTitle": {
+    "message": "找到相似页面",
+    "description": "URL 匹配确认弹窗标题"
+  },
+  "usageTipsHeading": {
+    "message": "使用技巧:",
+    "description": "Heading for the usage tips section on the about page"
+  },
+  "verificationCodeLabel": {
+    "message": "验证码",
+    "description": "Verification code label"
+  },
+  "verificationCodeSent": {
+    "message": "验证码已发送到您的邮箱",
+    "description": "Success message after sending verification code"
+  },
+  "verifyAndLogin": {
+    "message": "验证并登录",
+    "description": "Button text for verify and login"
+  },
+  "verifying": {
+    "message": "验证中...",
+    "description": "Button text when verifying"
+  },
+  "versionLabel": {
+    "message": "版本:",
+    "description": "Label for version information"
+  },
+  "waitForResend": {
+    "message": "请等待 {seconds} 秒后重新发送",
+    "description": "Message when user tries to resend during countdown"
   }
 }

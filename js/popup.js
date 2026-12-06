@@ -1,44 +1,13 @@
 ﻿// Import i18n manager
 import i18n from './i18n.js';
 // Import config for environment detection
-import { ENV_TYPE } from './config.js';
-// Import feature limit service
-import featureLimitService from './services/feature-limit.service.js';
-// Import sync queue service
-import syncQueueService from './services/sync-queue.service.js';
-// Import auth service (ESM version for popup)
-import authService from './services/auth.service.js';
-// Import auth API (ESM version for popup)
-import authApi from './api/auth.js';
-// Import trial service
-import trialService from './services/trial.service.js';
+import { ENV_TYPE, FEATURE_LIMITS } from './config.js';
 // Import search match service
 import searchMatchService from './services/search-match.service.js';
 // Import pinyin utility for Chinese character conversion
 import { isPureEnglish, toPinyin, toPinyinPerChar } from './pinyin-util.js';
 import { applyFaviconFallback, getFaviconURL } from './utils/favicon.mjs';
 import { refreshTab } from './utils/tab-refresh.mjs';
-
-// 检查并上报设备活跃状态
-async function checkAndReportActive() {
-  const today = new Date().toISOString().split('T')[0];
-  const result = await chrome.storage.local.get(['deviceActiveReported', 'deviceId']);
-  const lastReported = result.deviceActiveReported;
-
-  if (lastReported !== today && result.deviceId) {
-    // 先保存缓存（不管上报是否成功），避免重复无效请求
-    await chrome.storage.local.set({ deviceActiveReported: today });
-    
-    // 再尝试上报（失败静默处理，不影响用户体验）
-    try {
-      await authApi.reportDeviceActive(result.deviceId);
-      console.log('[Device] Active status reported for today');
-    } catch (error) {
-      // 上报失败不影响用户体验，使用 warn 而非 error
-      console.info('[Device] Failed to report active status:', error.message);
-    }
-  }
-}
 
 // Toast 提示函数
 function showToast(message, duration = 3000) {
@@ -104,23 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     envBadge.classList.add(`env-${ENV_TYPE}`);
   }
 
-  // 检查是否有待显示的初次同步 toast
-  try {
-    const result = await chrome.storage.local.get(['pendingFirstSyncToast']);
-    if (result.pendingFirstSyncToast) {
-      const toastMessage = result.pendingFirstSyncToast;
-      // 清除存储的 toast 消息
-      await chrome.storage.local.remove(['pendingFirstSyncToast']);
-      // 延迟显示 toast，确保页面已完全加载
-      setTimeout(() => {
-        showToast(toastMessage);
-      }, 500);
-    }
-  } catch (e) {
-    console.error('[Popup] Failed to check pending toast:', e);
-  }
-
-  // 监听 OAuth 登录成功消息
+  // 监听广播消息（仅处理 toast 展示；后端/AUTH 相关已移除）
   chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     // Alt+E 打开 pinned overlay 前，background 通知本 popup 自我关闭，
     // 把被扣住的键盘焦点交还网页（否则网页 document.hasFocus() 恒 false、打字进不了 overlay 搜索框）。
@@ -132,14 +85,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 只响应本页面关心的广播。runtime.sendMessage 会广播给所有扩展上下文，
     // 且 Chrome 只采纳第一个 sendResponse；若对任意 action 都抢答，
     // background 对 mtsQueryTabs / mtsGetTab / pinnedListTabAction 等消息的数据响应会被丢弃。
-    if (!['AUTH_SUCCESS', 'SHOW_TOAST'].includes(message && message.action)) return false;
-    if (message.action === 'AUTH_SUCCESS') {
-      console.log('[Popup] OAuth login success, refreshing page...');
-      // 重新加载页面以更新 Token
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
-    }
+    if ((message && message.action) !== 'SHOW_TOAST') return false;
     if (message.action === 'SHOW_TOAST') {
       showToast(message.message);
     }
@@ -357,11 +303,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   // @param relativeOffset 可选，指定目标标签页相对于视口顶部的偏移量
   async function updateTabs(nextSelectedTabId, targetTabId = null, relativeOffset = null) {
     const query = searchInput.value.trim().toLowerCase();
-
-    // 检查并上报活跃状态（只在有搜索词时）
-    if (query.length > 0) {
-      checkAndReportActive();
-    }
 
     // 预先获取 pinnedTabs（只需要 1 次 I/O），构建 Map 用于快速查找
     const pinnedResult = await new Promise((resolve) => {
@@ -687,26 +628,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   // 添加标签页到固定列表
   async function pinTab(tab) {
     try {
-      // ❶ 先完成所有业务逻辑检查（不涉及 pinnedTabs），避免读-改-写竞态
-      const isEmailVerified = await authService.isEmailVerified();
-      
-      let limit = 5; // 默认静默用户限制
-      if (isEmailVerified) {
-        try {
-          limit = await featureLimitService.getFeatureLimit('pinnedTabs', false, true);
-        } catch (e) {
-          console.info('[pinTab] Failed to get feature limit, using default 100');
-          limit = 100;
-        }
-      }
+      // 固定标签上限（本地常量）
+      const limit = FEATURE_LIMITS.pinnedTabs;
 
-      // ❷ 写入前一刻再读取最新数据，最小化竞态窗口
+      // 写入前一刻再读取最新数据，最小化竞态窗口
       const result = await new Promise((resolve) => {
         chrome.storage.local.get('pinnedTabs', resolve);
       });
       let pinnedTabs = result.pinnedTabs || [];
-
-      // ❸ 基于最新数据做检查
 
       // 检查是否已固定（通过 tabId）
       if (pinnedTabs.some(t => t.tabId === tab.id)) {
@@ -724,63 +653,27 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (existingTab.isLongTermPinned) {
           existingTab.longTermPinnedAt = new Date().toISOString();
         }
-        // 保存到存储
+        // 保存到存储（纯本地，无需同步）
         await new Promise((resolve) => {
           chrome.storage.local.set({ pinnedTabs }, resolve);
         });
-        
-        // 异步同步到服务器（仅在 tab.id 存在时）
-        if (tab.id) {
-          syncQueueService.addOperation('updateTab', {
-            tabId: tab.id,
-            url: tab.url,
-            title: tab.title,
-            isLongTermPinned: existingTab.isLongTermPinned,
-            longTermPinnedAt: existingTab.longTermPinnedAt
-          }).catch(err => console.info('Sync updateTab failed:', err));
-        }
         
         return { success: true, message: '已重新固定' };
       }
 
       // 容量检查（基于最新数据）
       if (pinnedTabs.length >= limit) {
-        let message;
-        if (!isEmailVerified) {
-          message = i18n.getMessage('pinnedTabsLimitUnverified') || `固定标签页数量已达上限（最多5个），请完成邮箱验证解锁更多功能`;
-        } else {
-          // 已验证用户，检查体验期状态
-          let localTrialStatus = null;
-          try {
-            localTrialStatus = await trialService.getTrialStatus();
-          } catch (e) {
-            console.info('[pinTab] Failed to get trial status:', e);
-          }
-          
-          const trialEnabled = localTrialStatus && localTrialStatus.trialEnabled;
-          const isInTrial = localTrialStatus && localTrialStatus.isInTrialPeriod;
-          
-          if (isInTrial) {
-            message = i18n.getMessage('pinnedTabsLimit', limit.toString()) || `固定标签页数量已达上限（最多${limit}个）`;
-          } else {
-            // 体验期已结束或无体验期
-            const messageKey = trialEnabled ? 'pinnedTabsLimitExpired' : 'pinnedTabsLimitNoTrial';
-            message = i18n.getMessage(messageKey) || (trialEnabled 
-              ? `固定标签页数量已达上限（最多${limit}个），体验期已结束，升级VIP会员即可继续使用更多功能哦！`
-              : `固定标签页数量已达上限（最多${limit}个），升级VIP会员即可继续使用更多功能！`);
-          }
-        }
+        const message = i18n.getMessage('pinnedTabsLimit', limit.toString()) || `固定标签页数量已达上限（最多${limit}个）`;
         return { success: false, message };
       }
 
-      // ❹ 添加到固定列表并立即写入（最小化竞态窗口）
+      // 添加到固定列表并立即写入（最小化竞态窗口）
       pinnedTabs.push({
         tabId: tab.id,
         title: tab.title,
         url: tab.url,
         icon: faviconURL(tab.url, tab.favIconUrl),
-        pinnedAt: new Date().toISOString(),
-        synced: false // 标记为未同步
+        pinnedAt: new Date().toISOString()
       });
 
       // 保存到存储

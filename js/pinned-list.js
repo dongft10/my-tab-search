@@ -1,15 +1,7 @@
 // Import i18n manager
 import i18n from './i18n.js';
-// Import feature limit service
-import featureLimitService from './services/feature-limit.service.js';
-// Import auth service (ESM version)
-import authService from './services/auth.service.js';
-// Import trial service
-import trialService from './services/trial.service.js';
-// Import VIP service
-import vipService from './services/vip.service.js';
-// Import sync queue service
-import syncQueueService from './services/sync-queue.service.js';
+// Import feature limits (local constants)
+import { FEATURE_LIMITS } from './config.js';
 // Import search match service
 import searchMatchService from './services/search-match.service.js';
 // Import pinyin utility for Chinese character conversion
@@ -1871,124 +1863,24 @@ function getHostName(url) {
   }
 }
 
-// 处理长期固定按钮点击（根据用户类型显示不同提示）
+// 处理长期固定按钮点击（纯本地化：仅数量上限检查）
 async function handleLongTermPinnedClick(tabId, isCurrentlyLongTermPinned, tab) {
   try {
-    // 检查是否已完成邮箱验证或OAuth登录
-    const isEmailVerified = await authService.isEmailVerified();
-    
-    console.log('[pinned-list] isEmailVerified:', isEmailVerified);
-    console.log('[pinned-list] userInfo:', await authService.getUserInfo());
-    
-    if (!isEmailVerified) {
-      // 静默注册用户：不允许使用长期固定功能
-      showToast(i18n.getMessage('longTermPinnedRequireVerification') || `长期固定功能需要完成邮箱验证后才能使用哦！`);
-      return;
-    }
-    
     // 获取当前标签页信息
     const result = await chrome.storage.local.get('pinnedTabs');
     const pinnedTabs = result.pinnedTabs || [];
-    // 优先使用 URL 匹配（服务器同步的tab没有有效tabId，tabId可能为undefined）
+    // 优先使用 URL 匹配（长期固定的tab可能没有有效tabId，tabId可能为undefined）
     const currentTab = pinnedTabs.find(t => (tab && t.url === tab.url) || (tabId !== undefined && t.tabId === tabId));
-    
-    // 已完成邮箱验证的用户：根据体验期/VIP状态决定
-    // 乐观模式：优先使用本地缓存，服务器异常时不影响用户操作
-    
-    let localTrialStatus = null;
-    let trialStatusError = null;
-    try {
-      // 使用 getTrialStatus 获取本地缓存状态
-      localTrialStatus = await trialService.getTrialStatus();
-    } catch (e) {
-      console.info('[pinned-list] Failed to get local trial status:', e);
-      trialStatusError = e;
-    }
-    
-    // 如果本地状态显示在体验期内，允许操作（限制100个）
-    if (localTrialStatus && localTrialStatus.isInTrialPeriod) {
-      console.log('[pinned-list] User in trial period, checking limit');
-      const limit = await featureLimitService.getFeatureLimit('longTermPinned', false, true);
-      const longTermCount = pinnedTabs.filter(t => t.isLongTermPinned).length;
-      
-      if (!isCurrentlyLongTermPinned && limit !== -1 && longTermCount >= limit) {
-        showToast(i18n.getMessage('pinnedTabsLimit', limit.toString()) || `长期固定标签页数量已达上限（最多${limit}个）`);
-        return;
-      }
-      
-      if (isCurrentlyLongTermPinned) {
-        await cancelLongTermPinned(tabId, currentTab);
-      } else {
-        await setLongTermPinned(tabId, currentTab);
-      }
-      // 后台异步刷新状态
-      trialService.fetchTrialStatus().catch(err => console.info('[pinned-list] Failed to fetch trial status:', err));
-      return;
-    }
-    
-    // 获取VIP状态（使用本地缓存，不强制刷新）
-    let vipStatus = null;
-    let vipStatusError = null;
-    try {
-      vipStatus = await vipService.getVipStatus(false);
-    } catch (e) {
-      console.info('[pinned-list] Failed to get VIP status:', e);
-      vipStatusError = e;
-    }
-    
-    // VIP用户可以正常使用（限制100个）
-    if (vipStatus && vipStatus.isVip) {
-      const limit = await featureLimitService.getFeatureLimit('longTermPinned', false, true);
-      const longTermCount = pinnedTabs.filter(t => t.isLongTermPinned).length;
-      
-      if (!isCurrentlyLongTermPinned && limit !== -1 && longTermCount >= limit) {
-        showToast(i18n.getMessage('pinnedTabsLimit', limit.toString()) || `长期固定标签页数量已达上限（最多${limit}个）`);
-        return;
-      }
-      
-      if (isCurrentlyLongTermPinned) {
-        await cancelLongTermPinned(tabId, currentTab);
-      } else {
-        await setLongTermPinned(tabId, currentTab);
-      }
-      return;
-    }
-    
-    // 如果获取状态时出错（服务器异常），使用乐观模式允许操作
-    // 因为用户已完成邮箱验证，应该有基本的使用权限
-    if (trialStatusError || vipStatusError) {
-      console.log('[pinned-list] Server error detected, using optimistic mode');
-      // 检查长期固定数量，使用前端限制作为fallback（100个）
-      const limit = await featureLimitService.getFeatureLimit('longTermPinned', false, true);
-      const longTermCount = pinnedTabs.filter(t => t.isLongTermPinned).length;
-      
-      if (!isCurrentlyLongTermPinned && limit !== -1 && longTermCount >= limit) {
-        showToast(i18n.getMessage('pinnedTabsLimit', limit.toString()) || `长期固定标签页数量已达上限（最多${limit}个）`);
-        return;
-      }
-      
-      if (isCurrentlyLongTermPinned) {
-        await cancelLongTermPinned(tabId, currentTab);
-      } else {
-        await setLongTermPinned(tabId, currentTab);
-      }
-      return;
-    }
-    
-    // 体验期结束且非VIP的普通用户：限制5个长期固定（引导购买VIP）
-    const limit = await featureLimitService.getFeatureLimit('longTermPinned', false, true);
+
+    // 检查长期固定数量上限（本地常量）
+    const limit = FEATURE_LIMITS.longTermPinned;
     const longTermCount = pinnedTabs.filter(t => t.isLongTermPinned).length;
-    
+
     if (!isCurrentlyLongTermPinned && limit !== -1 && longTermCount >= limit) {
-      const trialEnabled = localTrialStatus && localTrialStatus.trialEnabled;
-      const messageKey = trialEnabled ? 'longTermPinnedLimitExpired' : 'longTermPinnedLimitNoTrial';
-      const fallbackMessage = trialEnabled 
-        ? `长期固定标签页数量已达上限（最多${limit}个），体验期已结束，升级VIP会员即可继续使用更多功能哦！`
-        : `长期固定标签页数量已达上限（最多${limit}个），升级VIP会员即可继续使用更多功能！`;
-      showToast(i18n.getMessage(messageKey) || fallbackMessage);
+      showToast(i18n.getMessage('pinnedTabsLimit', limit.toString()) || `长期固定标签页数量已达上限（最多${limit}个）`);
       return;
     }
-    
+
     if (isCurrentlyLongTermPinned) {
       await cancelLongTermPinned(tabId, currentTab);
     } else {
@@ -2025,17 +1917,6 @@ async function setLongTermPinned(tabId, tab) {
     
     await chrome.storage.local.set({ pinnedTabs: updatedTabs });
     
-    // 异步同步到服务器（携带 tabId 用于队列去重，url 用于实际标识）
-    const syncUrl = (tab && tab.url) || updatedTabs.find(t => (tabId !== undefined && t.tabId === tabId))?.url;
-    if (syncUrl) {
-      syncQueueService.addOperation('updateTab', {
-        tabId: tabId || 'url:' + syncUrl,
-        url: syncUrl,
-        isLongTermPinned: true,
-        longTermPinnedAt: timestamp
-      }).catch(err => console.info('Sync updateTab failed:', err));
-    }
-    
     showToast(i18n.getMessage('longTermPinnedSuccess'));
     
     // 重新加载列表
@@ -2067,17 +1948,6 @@ async function cancelLongTermPinned(tabId, tab) {
     });
     
     await chrome.storage.local.set({ pinnedTabs: updatedTabs });
-    
-    // 异步同步到服务器（携带 tabId 用于队列去重，url 用于实际标识）
-    const syncUrl = (tab && tab.url) || updatedTabs.find(t => (tabId !== undefined && t.tabId === tabId))?.url;
-    if (syncUrl) {
-      syncQueueService.addOperation('updateTab', {
-        tabId: tabId || 'url:' + syncUrl,
-        url: syncUrl,
-        isLongTermPinned: false,
-        longTermPinnedAt: null
-      }).catch(err => console.info('Sync updateTab failed:', err));
-    }
     
     showToast(i18n.getMessage('cancelLongTermSuccess'));
     

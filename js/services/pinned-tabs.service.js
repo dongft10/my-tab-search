@@ -3,7 +3,7 @@
  * 处理固定Tab的存储、长期固定Tab管理等
  */
 
-import featureLimitService from './feature-limit.service.js';
+import { FEATURE_LIMITS } from '../config.js';
 
 class PinnedTabsService {
   constructor() {
@@ -60,8 +60,8 @@ class PinnedTabsService {
    */
   async addPinnedTab(tab) {
     try {
-      // 检查固定Tab上限（缓存超过1天自动刷新）
-      const limit = await featureLimitService.getFeatureLimit('pinnedTabs');
+      // 检查固定Tab上限（本地常量）
+      const limit = FEATURE_LIMITS.pinnedTabs;
       const tabs = await this.getPinnedTabs();
       
       if (limit !== -1 && tabs.length >= limit) {
@@ -127,17 +127,8 @@ class PinnedTabsService {
    */
   async setLongTermPinned(tabId) {
     try {
-      // 检查权限
-      const hasAccess = await featureLimitService.hasFeatureAccess('longTermPinned');
-      if (!hasAccess) {
-        return {
-          success: false,
-          message: '您暂无长期固定Tab权限，请升级VIP'
-        };
-      }
-
-      // 检查长期固定Tab上限
-      const limit = await featureLimitService.getFeatureLimit('longTermPinned');
+      // 检查长期固定Tab上限（本地常量）
+      const limit = FEATURE_LIMITS.longTermPinned;
       const longTermTabs = await this.getLongTermPinnedTabs();
       
       // 检查当前Tab是否已经是长期固定
