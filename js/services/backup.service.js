@@ -116,8 +116,14 @@ class BackupService {
    * 覆盖导入：整体替换本地数据
    */
   async overwriteImport(data) {
+    // 覆盖导入同样截断到 FEATURE_LIMITS.pinnedTabs，与 merge 上限保持一致性
+    let pinnedTabs = Array.isArray(data.pinnedTabs) ? data.pinnedTabs : [];
+    const maxPinned = FEATURE_LIMITS.pinnedTabs;
+    if (maxPinned !== -1 && pinnedTabs.length > maxPinned) {
+      pinnedTabs = pinnedTabs.slice(0, maxPinned);
+    }
     const writeObj = {
-      pinnedTabs: Array.isArray(data.pinnedTabs) ? data.pinnedTabs : [],
+      pinnedTabs,
       searchMatchMode: data.searchMatchMode || '1'
     };
     if (data.language) writeObj.language = data.language;

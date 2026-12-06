@@ -11,14 +11,6 @@
     "message": "MyTabSearch - About",
     "description": "Title for the about page"
   },
-  "agreeTermsPrivacy": {
-    "message": "By logging in, you agree to",
-    "description": "Terms and privacy prefix"
-  },
-  "alreadyLoggedIn": {
-    "message": "You are already logged in, redirecting...",
-    "description": "Message when user already logged in"
-  },
   "andText": {
     "message": "and",
     "description": "And text for connecting terms and privacy"
@@ -26,18 +18,6 @@
   "ariaLabelSearch": {
     "message": "Search opened tabs",
     "description": "ARIA label for the search input"
-  },
-  "authPageSubtitle": {
-    "message": "Login to sync your tabs and data",
-    "description": "Auth page subtitle"
-  },
-  "authPageTitle": {
-    "message": "Account Login - MyTabSearch",
-    "description": "Auth page title"
-  },
-  "authTip": {
-    "message": "Unregistered phone numbers will automatically create an account",
-    "description": "Auth tip text"
   },
   "backupCancelBtn": "Cancel",
   "backupExported": "Backup exported: $1",
@@ -103,25 +83,9 @@
     "message": "Close the selected tab",
     "description": "Description for the tab closing shortcut"
   },
-  "codeError": {
-    "message": "Verification code error",
-    "description": "Error message for wrong verification code"
-  },
-  "codePlaceholder": {
-    "message": "6-digit code",
-    "description": "Code input placeholder"
-  },
-  "codeRequired": {
-    "message": "Please enter 6-digit verification code",
-    "description": "Validation message for verification code"
-  },
   "copyrightText": {
     "message": "© 2026 MyTabSearch Extension. All rights reserved.",
     "description": "Copyright text for the about page"
-  },
-  "countdownResend": {
-    "message": "seconds to resend",
-    "description": "Countdown button text"
   },
   "darkThemeLabel": {
     "message": "Dark Theme",
@@ -143,49 +107,9 @@
     "message": "Microsoft Edge Add-ons",
     "description": "Microsoft Edge Add-ons name"
   },
-  "emailAddressLabel": {
-    "message": "Email Address",
-    "description": "Email address label"
-  },
-  "emailLoginTitle": {
-    "message": "Email Login",
-    "description": "Email login section title"
-  },
-  "emailRequired": {
-    "message": "Please enter a valid email address",
-    "description": "Validation message for email input"
-  },
   "englishOption": {
     "message": "English",
     "description": "Option for English in language dropdown"
-  },
-  "enterCodePlaceholder": {
-    "message": "Please enter verification code",
-    "description": "Code input placeholder"
-  },
-  "enterEmailPlaceholder": {
-    "message": "Please enter your email address",
-    "description": "Email input placeholder"
-  },
-  "errorCode1001": {
-    "message": "You have reached the daily limit for sending verification codes (10 times). Please try again tomorrow.",
-    "description": "Error message when email daily limit exceeded"
-  },
-  "errorCode1002": {
-    "message": "You have reached the daily limit for sending verification codes. Thank you for your enthusiasm! To ensure service stability, please try again tomorrow.",
-    "description": "Error message when global daily limit exceeded"
-  },
-  "errorCode1003": {
-    "message": "Too many requests, please try again later",
-    "description": "Error message when rate limit exceeded"
-  },
-  "errorCode1004": {
-    "message": "Invalid email format",
-    "description": "Error message for invalid email"
-  },
-  "errorCode1005": {
-    "message": "Invalid or expired verification code",
-    "description": "Error message for invalid verification code"
   },
   "errorGetTabInfo": {
     "message": "Failed to get tab information: $ERROR$",
@@ -210,10 +134,6 @@
     "message": "MyTabSearch - Search Tabs & Switch Tabs with Keyboard Shortcuts",
     "description": "The display name for the extension"
   },
-  "extendTrial": {
-    "message": "Extend Trial",
-    "description": "Extend trial button text"
-  },
   "featureCloseFromResults": {
     "message": "Close tabs directly from the search results",
     "description": "Description of the close from results feature"
@@ -230,10 +150,6 @@
     "message": "Remember last active tab state",
     "description": "Description of the state remembering feature"
   },
-  "featureRequireVerification": {
-    "message": "Please complete email verification to use this feature",
-    "description": "Generic message when a feature requires email verification"
-  },
   "featureSearchTabs": {
     "message": "Quickly search through all open tabs",
     "description": "Description of the search tabs feature"
@@ -245,10 +161,6 @@
   "featuresHeading": {
     "message": "Features:",
     "description": "Heading for the features section on the about page"
-  },
-  "firstSyncCompleted": {
-    "message": "First sync completed, pinned tabs data has been synchronized",
-    "description": "Toast message when first sync is completed with data pulled from server"
   },
   "helpBtnNext": {
     "message": "Next",
@@ -399,29 +311,9 @@
     "message": "Long-term pinned tabs limit reached (max 5). Trial period ended. Upgrade to VIP to continue using more features!",
     "description": "Toast message when expired trial non-VIP user reaches long term pinned limit"
   },
-  "longTermPinnedLimitNoTrial": {
-    "message": "Long-term pinned tabs limit reached (max 5). Upgrade to VIP to continue using more features!",
-    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
-  },
   "longTermPinnedLimitReached": {
     "message": "Long-term pinned tabs limit reached. Upgrade to VIP for more",
     "description": "Toast message when long term pinned limit reached"
-  },
-  "longTermPinnedLimitUnverified": {
-    "message": "Long-term pinned tabs limit reached (max 5). Complete email verification to unlock more features!",
-    "description": "Toast message when unverified user reaches long term pinned limit"
-  },
-  "longTermPinnedNeedLogin": {
-    "message": "Please register/login to use long-term pinning feature",
-    "description": "Toast message when user not logged in"
-  },
-  "longTermPinnedNeedVip": {
-    "message": "Your trial period has ended. Renew VIP to continue using long-term pinning",
-    "description": "Toast message when trial expired"
-  },
-  "longTermPinnedRequireVerification": {
-    "message": "Email verification is required before using Long-term pinned feature!",
-    "description": "Toast message when unverified user tries to use long term pinned feature"
   },
   "longTermPinnedSuccess": {
     "message": "Set to long-term pinned",
@@ -495,10 +387,6 @@
     "message": "No previous tab available",
     "description": "Message shown when there's no previous tab to switch to"
   },
-  "notLoggedIn": {
-    "message": "Not logged in",
-    "description": "Not logged in status"
-  },
   "notificationTitle": {
     "message": "Tab Search",
     "description": "Title for notifications"
@@ -561,17 +449,9 @@
     "message": "Pinned tabs limit reached (max 5). Trial period ended. Upgrade to VIP to continue using more features!",
     "description": "Toast message when expired trial non-VIP user reaches pinned tabs limit"
   },
-  "pinnedTabsLimitNoTrial": {
-    "message": "Pinned tabs limit reached (max 5). Upgrade to VIP to continue using more features!",
-    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
-  },
   "pinnedTabsLimitReached": {
     "message": "Pinned tabs limit reached",
     "description": "Toast message when pinned tabs limit reached"
-  },
-  "pinnedTabsLimitUnverified": {
-    "message": "Pinned tabs limit reached (max 5). Complete email verification to unlock more features!",
-    "description": "Toast message when unverified user reaches pinned tabs limit"
   },
   "pinnedTabsTitle": {
     "message": "Pinned Tab List",
@@ -584,10 +464,6 @@
   "privacyPolicy": {
     "message": "Privacy Policy",
     "description": "Privacy policy link"
-  },
-  "promotionPeriodMessage": {
-    "message": "✨App Promotion Period: All features are free to use. Welcome to provide valuable feedback!🎯😄",
-    "description": "Message shown during promotion period when trial is disabled"
   },
   "recommendGoInstall": {
     "message": "Go Install",
@@ -613,18 +489,6 @@
     "message": "Failed to refresh tab",
     "description": "Toast message when refresh failed"
   },
-  "removeDeviceFailed": {
-    "message": "Failed to remove device",
-    "description": "Error message when remove device failed"
-  },
-  "resendCode": {
-    "message": "Resend code",
-    "description": "Button text to resend code"
-  },
-  "resendCountdown": {
-    "message": "Resend ({seconds}s)",
-    "description": "Button text during countdown"
-  },
   "search": {
     "message": "Search",
     "description": "Search alt text"
@@ -636,10 +500,6 @@
   "searchMatchModeDeveloping": {
     "message": "Feature under development, stay tuned!",
     "description": "Message when feature is developing"
-  },
-  "searchMatchModeVIPRequired": {
-    "message": "This mode requires VIP status or trial user",
-    "description": "Message when VIP required for search match mode"
   },
   "searchPinnedTabs": {
     "message": "search pinned tabs...",
@@ -672,10 +532,6 @@
   "selectSearchMatchModeLabel": {
     "message": "Select Search Match Mode:",
     "description": "Label for search match mode selection"
-  },
-  "sendCode": {
-    "message": "Send verification code",
-    "description": "Button text to send code"
   },
   "sendFailed": {
     "message": "Failed to send, please try again later",
@@ -770,10 +626,6 @@
   "tabUnpinned": {
     "message": "Tab unpinned",
     "description": "Toast message when tab is unpinned"
-  },
-  "termsOfService": {
-    "message": "Terms of Service",
-    "description": "Terms of service link"
   },
   "themeSettingsTitle": {
     "message": "Theme Settings",
@@ -907,28 +759,8 @@
     "message": "Usage Tips:",
     "description": "Heading for the usage tips section on the about page"
   },
-  "verificationCodeLabel": {
-    "message": "Verification Code",
-    "description": "Verification code label"
-  },
-  "verificationCodeSent": {
-    "message": "Verification code sent to your email",
-    "description": "Success message after sending verification code"
-  },
-  "verifyAndLogin": {
-    "message": "Verify and login",
-    "description": "Button text for verify and login"
-  },
-  "verifying": {
-    "message": "Verifying...",
-    "description": "Button text when verifying"
-  },
   "versionLabel": {
     "message": "Version:",
     "description": "Label for version information"
-  },
-  "waitForResend": {
-    "message": "Please wait {seconds}s before resending",
-    "description": "Message when user tries to resend during countdown"
   }
 }

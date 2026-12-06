@@ -1547,14 +1547,6 @@
         renderList();
         els.input.focus();
       });
-      // 首次同步 toast（M4）：overlay 作为新入口也要消费该提示
-      chrome.storage.local.get(['pendingFirstSyncToast'], function (pr) {
-        if (pr.pendingFirstSyncToast) {
-          var toastMsg = pr.pendingFirstSyncToast;
-          chrome.storage.local.remove(['pendingFirstSyncToast']);
-          setTimeout(function () { showToast(toastMsg); }, 500);
-        }
-      });
     });
   }
 

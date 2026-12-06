@@ -256,7 +256,7 @@ async function handleImportBackupFile(e) {
 
     const { valid, reason } = backupService.validate(backup);
     if (!valid) {
-      showMessage(backupService.i18n ? '' : reason || '备份文件格式不正确，导入已中止', 'error');
+      showMessage(reason || '备份文件格式不正确，导入已中止', 'error');
       return;
     }
 

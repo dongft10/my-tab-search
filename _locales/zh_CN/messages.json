@@ -11,14 +11,6 @@
     "message": "MyTabSearch - 关于",
     "description": "Title for the about page"
   },
-  "agreeTermsPrivacy": {
-    "message": "登录即表示同意",
-    "description": "Terms and privacy prefix"
-  },
-  "alreadyLoggedIn": {
-    "message": "您已登录，正在跳转...",
-    "description": "Message when user already logged in"
-  },
   "andText": {
     "message": "和",
     "description": "And text for connecting terms and privacy"
@@ -26,18 +18,6 @@
   "ariaLabelSearch": {
     "message": "搜索已打开的标签页",
     "description": "ARIA label for the search input"
-  },
-  "authPageSubtitle": {
-    "message": "登录以同步您的标签页和数据",
-    "description": "Auth page subtitle"
-  },
-  "authPageTitle": {
-    "message": "账户登录 - MyTabSearch",
-    "description": "Auth page title"
-  },
-  "authTip": {
-    "message": "未注册的手机号将自动创建账户",
-    "description": "Auth tip text"
   },
   "backupCancelBtn": "取消",
   "backupExported": "备份已导出：$1",
@@ -103,25 +83,9 @@
     "message": "关闭选定的标签页",
     "description": "Description for the tab closing shortcut"
   },
-  "codeError": {
-    "message": "验证码错误",
-    "description": "Error message for wrong verification code"
-  },
-  "codePlaceholder": {
-    "message": "6位验证码",
-    "description": "Code input placeholder"
-  },
-  "codeRequired": {
-    "message": "请输入6位验证码",
-    "description": "Validation message for verification code"
-  },
   "copyrightText": {
     "message": "© 2026 MyTabSearch。保留所有权利。",
     "description": "Copyright text for the about page"
-  },
-  "countdownResend": {
-    "message": "秒后重发",
-    "description": "Countdown button text"
   },
   "darkThemeLabel": {
     "message": "深色主题",
@@ -143,49 +107,9 @@
     "message": "Microsoft Edge 加载项",
     "description": "Microsoft Edge Add-ons 名称"
   },
-  "emailAddressLabel": {
-    "message": "邮箱地址",
-    "description": "Email address label"
-  },
-  "emailLoginTitle": {
-    "message": "邮箱登录",
-    "description": "Email login section title"
-  },
-  "emailRequired": {
-    "message": "请输入有效的邮箱地址",
-    "description": "Validation message for email input"
-  },
   "englishOption": {
     "message": "英语",
     "description": "Option for English in language dropdown"
-  },
-  "enterCodePlaceholder": {
-    "message": "请输入验证码",
-    "description": "Code input placeholder"
-  },
-  "enterEmailPlaceholder": {
-    "message": "请输入邮箱地址",
-    "description": "Email input placeholder"
-  },
-  "errorCode1001": {
-    "message": "今日验证码发送已达上限（10次），请明天再来吧",
-    "description": "Error message when email daily limit exceeded"
-  },
-  "errorCode1002": {
-    "message": "今日验证码发送已达上限，感谢您的热情参与！为确保服务稳定，请明日再来注册，我们会为您提供更好的体验。",
-    "description": "Error message when global daily limit exceeded"
-  },
-  "errorCode1003": {
-    "message": "请求过于频繁，请稍后再试",
-    "description": "Error message when rate limit exceeded"
-  },
-  "errorCode1004": {
-    "message": "邮箱格式不正确",
-    "description": "Error message for invalid email"
-  },
-  "errorCode1005": {
-    "message": "验证码无效或已过期",
-    "description": "Error message for invalid verification code"
   },
   "errorGetTabInfo": {
     "message": "获取标签页信息失败: $ERROR$",
@@ -210,10 +134,6 @@
     "message": "MyTabSearch - 搜索并在多个打开的浏览器标签页之间快捷切换",
     "description": "The display name for the extension"
   },
-  "extendTrial": {
-    "message": "延展体验期",
-    "description": "Extend trial button text"
-  },
   "featureCloseFromResults": {
     "message": "直接从搜索结果关闭标签页",
     "description": "Description of the close from results feature"
@@ -230,10 +150,6 @@
     "message": "记住最后活动标签页状态",
     "description": "Description of the state remembering feature"
   },
-  "featureRequireVerification": {
-    "message": "请先完成邮箱验证才能使用此功能",
-    "description": "Generic message when a feature requires email verification"
-  },
   "featureSearchTabs": {
     "message": "快速搜索所有打开的标签页",
     "description": "Description of the search tabs feature"
@@ -245,10 +161,6 @@
   "featuresHeading": {
     "message": "功能特性:",
     "description": "Heading for the features section on the about page"
-  },
-  "firstSyncCompleted": {
-    "message": "已完成初次数据同步，已同步固定标签页数据",
-    "description": "Toast message when first sync is completed with data pulled from server"
   },
   "helpBtnNext": {
     "message": "下一步",
@@ -399,29 +311,9 @@
     "message": "长期固定标签页数量已达上限（最多5个）~ 体验期已结束，升级VIP会员即可继续使用更多功能哦！",
     "description": "Toast message when expired trial non-VIP user reaches long term pinned limit"
   },
-  "longTermPinnedLimitNoTrial": {
-    "message": "长期固定标签页数量已达上限（最多5个）~ 升级VIP会员即可继续使用更多功能！",
-    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
-  },
   "longTermPinnedLimitReached": {
     "message": "长期固定标签页数量已达上限，升级VIP可解锁更多",
     "description": "Toast message when long term pinned limit reached"
-  },
-  "longTermPinnedLimitUnverified": {
-    "message": "长期固定标签页数量已达上限（最多5个）~ 快去完成邮箱验证，解锁更多功能吧！",
-    "description": "Toast message when unverified user reaches long term pinned limit"
-  },
-  "longTermPinnedNeedLogin": {
-    "message": "请先注册/登录账号，即可使用长期固定功能",
-    "description": "Toast message when user not logged in"
-  },
-  "longTermPinnedNeedVip": {
-    "message": "您的体验期已结束，续费VIP会员后即可继续使用长期固定功能",
-    "description": "Toast message when trial expired"
-  },
-  "longTermPinnedRequireVerification": {
-    "message": "长期固定功能需要完成邮箱验证后才能使用哦！",
-    "description": "Toast message when unverified user tries to use long term pinned feature"
   },
   "longTermPinnedSuccess": {
     "message": "已设为长期固定",
@@ -495,10 +387,6 @@
     "message": "没有可切换的上一个标签页",
     "description": "Message shown when there's no previous tab to switch to"
   },
-  "notLoggedIn": {
-    "message": "未登录",
-    "description": "Not logged in status"
-  },
   "notificationTitle": {
     "message": "标签页搜索",
     "description": "Title for notifications"
@@ -561,17 +449,9 @@
     "message": "固定标签页数量已达上限（最多5个）~ 体验期已结束，升级VIP会员即可继续使用更多功能哦！",
     "description": "Toast message when expired trial non-VIP user reaches pinned tabs limit"
   },
-  "pinnedTabsLimitNoTrial": {
-    "message": "固定标签页数量已达上限（最多5个）~ 升级VIP会员即可继续使用更多功能！",
-    "description": "Toast message when non-VIP user reaches limit (no trial enabled)"
-  },
   "pinnedTabsLimitReached": {
     "message": "固定Tab数量已达上限",
     "description": "Toast message when pinned tabs limit reached"
-  },
-  "pinnedTabsLimitUnverified": {
-    "message": "固定标签页数量已达上限（最多5个）~ 快去完成邮箱验证，解锁更多功能吧！",
-    "description": "Toast message when unverified user reaches pinned tabs limit"
   },
   "pinnedTabsTitle": {
     "message": "固定的TabList",
@@ -584,10 +464,6 @@
   "privacyPolicy": {
     "message": "隐私政策",
     "description": "Privacy policy link"
-  },
-  "promotionPeriodMessage": {
-    "message": "✨应用推广试用期，全功能免费使用，欢迎提供宝贵的使用体验反馈🎯😄",
-    "description": "Message shown during promotion period when trial is disabled"
   },
   "recommendGoInstall": {
     "message": "前往安装",
@@ -613,18 +489,6 @@
     "message": "刷新标签页失败",
     "description": "刷新标签页失败时的提示"
   },
-  "removeDeviceFailed": {
-    "message": "移除设备失败",
-    "description": "Error message when remove device failed"
-  },
-  "resendCode": {
-    "message": "重新发送",
-    "description": "Button text to resend code"
-  },
-  "resendCountdown": {
-    "message": "重新发送 ({seconds}s)",
-    "description": "Button text during countdown"
-  },
   "search": {
     "message": "搜索",
     "description": "Search alt text"
@@ -636,10 +500,6 @@
   "searchMatchModeDeveloping": {
     "message": "功能持续迭代开发中，敬请期待！",
     "description": "Message when feature is developing"
-  },
-  "searchMatchModeVIPRequired": {
-    "message": "该模式需要VIP身份或体验期用户才能使用",
-    "description": "Message when VIP required for search match mode"
   },
   "searchPinnedTabs": {
     "message": "搜索已固定的标签页...",
@@ -672,10 +532,6 @@
   "selectSearchMatchModeLabel": {
     "message": "选择搜索匹配模式:",
     "description": "Label for search match mode selection"
-  },
-  "sendCode": {
-    "message": "发送验证码",
-    "description": "Button text to send code"
   },
   "sendFailed": {
     "message": "发送失败，请稍后重试",
@@ -770,10 +626,6 @@
   "tabUnpinned": {
     "message": "已取消固定",
     "description": "Toast message when tab is unpinned"
-  },
-  "termsOfService": {
-    "message": "服务条款",
-    "description": "Terms of service link"
   },
   "themeSettingsTitle": {
     "message": "主题设置",
@@ -907,28 +759,8 @@
     "message": "使用技巧:",
     "description": "Heading for the usage tips section on the about page"
   },
-  "verificationCodeLabel": {
-    "message": "验证码",
-    "description": "Verification code label"
-  },
-  "verificationCodeSent": {
-    "message": "验证码已发送到您的邮箱",
-    "description": "Success message after sending verification code"
-  },
-  "verifyAndLogin": {
-    "message": "验证并登录",
-    "description": "Button text for verify and login"
-  },
-  "verifying": {
-    "message": "验证中...",
-    "description": "Button text when verifying"
-  },
   "versionLabel": {
     "message": "版本:",
     "description": "Label for version information"
-  },
-  "waitForResend": {
-    "message": "请等待 {seconds} 秒后重新发送",
-    "description": "Message when user tries to resend during countdown"
   }
 }
