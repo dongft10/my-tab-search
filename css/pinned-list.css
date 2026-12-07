@@ -32,7 +32,7 @@
   --btn-hover: rgba(255, 255, 255, 0.1);
   --btn-active: rgba(255, 255, 255, 0.22);
   --btn-danger: #ef4444;
-  --btn-success: #a78bfa;
+  --btn-success: #22c55e;
   
   --scrollbar-track: rgba(255, 255, 255, 0.05);
   --scrollbar-thumb: rgba(255, 255, 255, 0.2);
@@ -66,9 +66,9 @@
   --bg-hover: #f4f1e8; /* 同步 popup 微调后的 light hover 色 */
   --bg-selected: #dbeafe;
   
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(0, 0, 0, 0.1);
-  --glass-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --glass-bg: rgba(255, 255, 255, 0.95);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   
   --text-primary: #1e293b;
   --text-secondary: #475569;
@@ -88,7 +88,7 @@
   --btn-hover: #f1f5f9;
   --btn-active: #c3cdd8;
   --btn-danger: #ef4444;
-  --btn-success: #22c55e;
+  --btn-success: #188038;
   
   --scrollbar-track: rgba(0, 0, 0, 0.05);
   --scrollbar-thumb: rgba(0, 0, 0, 0.2);
@@ -115,6 +115,7 @@ body {
   min-width: 500px;
   max-width: 500px;
   width: 100%;
+  min-height: 520px; /* 与 popup 统一：高度下限，避免 tab 少时弹窗过扁 */
   height: auto; /* 让高度自适应内容，但在限制范围内 */
   padding: 0;
   margin: 0;
@@ -142,18 +143,14 @@ body::after {
   left: 0;
   width: 100%;
   height: 100%;
-  background: 
-      radial-gradient(ellipse 200% 150% at 0% 0%, var(--aurora-1) 0%, transparent 50%),
-      radial-gradient(ellipse 200% 150% at 100% 0%, var(--aurora-2) 0%, transparent 50%),
-      radial-gradient(ellipse 200% 150% at 50% 100%, var(--aurora-3) 0%, transparent 50%),
-      radial-gradient(ellipse 200% 150% at 80% 50%, var(--aurora-4) 0%, transparent 50%);
+  background: transparent; /* 与 popup 统一：去掉极光渐变动态背景，纯色底 */
   pointer-events: none;
   z-index: -1;
-  animation: aurora 8s ease-in-out infinite;
+  animation: none;
 }
 
 [data-theme="light"] body::after {
-  animation: aurora 8s ease-in-out infinite;
+  animation: none;
 }
 
 @keyframes aurora {

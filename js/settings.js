@@ -287,7 +287,7 @@ function showImportConfirmDialog(backup) {
   if (!modal) {
     modal = document.createElement('div');
     modal.id = 'import-confirm-modal';
-    modal.className = 'login-modal'; // 复用现有遮罩样式
+    modal.className = 'backup-modal'; // 主题自适应弹窗样式
     modal.style.display = 'none';
     document.body.appendChild(modal);
   }
@@ -301,19 +301,21 @@ function showImportConfirmDialog(backup) {
   const cancel = i18n.getMessage('backupCancelBtn') || '取消';
 
   modal.innerHTML = `
-    <div class="login-modal-overlay"></div>
-    <div class="login-modal-content">
-      <button class="login-modal-close" id="import-confirm-close">&times;</button>
+    <div class="backup-modal-overlay"></div>
+    <div class="backup-modal-content">
+      <button class="backup-modal-close" id="import-confirm-close" aria-label="close">&times;</button>
       <h2>${title}</h2>
-      <p style="margin-bottom:12px;">${hint}</p>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn-export" id="import-choice-overwrite">${overwrite}
-          <div style="font-size:12px;opacity:.7;">${overwriteTip}</div>
+      <p class="backup-modal-hint">${hint}</p>
+      <div class="backup-modal-actions">
+        <button class="backup-btn backup-btn-overwrite" id="import-choice-overwrite">
+          <span class="backup-btn-title">${overwrite}</span>
+          <span class="backup-btn-tip">${overwriteTip}</span>
         </button>
-        <button class="btn-import" id="import-choice-merge">${merge}
-          <div style="font-size:12px;opacity:.7;">${mergeTip}</div>
+        <button class="backup-btn backup-btn-merge" id="import-choice-merge">
+          <span class="backup-btn-title">${merge}</span>
+          <span class="backup-btn-tip">${mergeTip}</span>
         </button>
-        <button class="btn-link" id="import-choice-cancel">${cancel}</button>
+        <button class="backup-btn backup-btn-cancel" id="import-choice-cancel">${cancel}</button>
       </div>
     </div>
   `;
@@ -325,7 +327,7 @@ function showImportConfirmDialog(backup) {
   };
 
   modal.querySelector('#import-confirm-close').addEventListener('click', close);
-  modal.querySelector('.login-modal-overlay').addEventListener('click', close);
+  modal.querySelector('.backup-modal-overlay').addEventListener('click', close);
   modal.querySelector('#import-choice-cancel').addEventListener('click', close);
 
   const doImport = async (strategy) => {
