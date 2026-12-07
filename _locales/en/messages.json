@@ -19,20 +19,62 @@
     "message": "Search opened tabs",
     "description": "ARIA label for the search input"
   },
-  "backupCancelBtn": "Cancel",
-  "backupExported": "Backup exported: $1",
-  "backupExportedClipboard": "Backup copied to clipboard",
-  "backupImportConfirmHint": "Local data detected. Please choose how to import:",
-  "backupImportConfirmTitle": "Import Restore",
-  "backupImported": "Restore successful",
-  "backupInvalid": "The backup file is not valid JSON. Import aborted.",
-  "backupMergeBtn": "Merge",
-  "backupMergeTip": "Merge backup tabs into local data. Conflicts use the newer version.",
-  "backupMerged": "Merge complete. $1 tabs added.",
-  "backupOverwriteBtn": "Overwrite",
-  "backupOverwriteTip": "Replace all local data with the backup file. Cannot be undone.",
-  "backupSettingsTitle": "Data Backup",
-  "backupTipText": "Export your pinned tabs and settings to a JSON file, or restore from a backup file. Backups are local-only and saved to the path you choose.",
+  "backupCancelBtn": {
+    "message": "Cancel",
+    "description": "Backup related."
+  },
+  "backupExported": {
+    "message": "Backup exported: $1",
+    "description": "Backup related."
+  },
+  "backupExportedClipboard": {
+    "message": "Backup copied to clipboard",
+    "description": "Backup related."
+  },
+  "backupImportConfirmHint": {
+    "message": "Local data detected. Please choose how to import:",
+    "description": "Backup related."
+  },
+  "backupImportConfirmTitle": {
+    "message": "Import Restore",
+    "description": "Backup related."
+  },
+  "backupImported": {
+    "message": "Restore successful",
+    "description": "Backup related."
+  },
+  "backupInvalid": {
+    "message": "The backup file is not valid JSON. Import aborted.",
+    "description": "Backup related."
+  },
+  "backupMergeBtn": {
+    "message": "Merge",
+    "description": "Backup related."
+  },
+  "backupMergeTip": {
+    "message": "Merge backup tabs into local data. Conflicts use the newer version.",
+    "description": "Backup related."
+  },
+  "backupMerged": {
+    "message": "Merge complete. $1 tabs added.",
+    "description": "Backup related."
+  },
+  "backupOverwriteBtn": {
+    "message": "Overwrite",
+    "description": "Backup related."
+  },
+  "backupOverwriteTip": {
+    "message": "Replace all local data with the backup file. Cannot be undone.",
+    "description": "Backup related."
+  },
+  "backupSettingsTitle": {
+    "message": "Data Backup",
+    "description": "Backup related."
+  },
+  "backupTipText": {
+    "message": "Export your pinned tabs and settings to a JSON file, or restore from a backup file. Backups are local-only and saved to the path you choose.",
+    "description": "Backup related."
+  },
   "btnSetupShortcut": {
     "message": "Set Up Keyboard Shortcuts",
     "description": "Button text to open shortcut settings"
@@ -125,7 +167,10 @@
     "message": "Error saving settings: ",
     "description": "Prefix for error message when saving settings fails"
   },
-  "exportBackupBtn": "Export Backup",
+  "exportBackupBtn": {
+    "message": "Export Backup",
+    "description": "Backup related."
+  },
   "extDescription": {
     "message": "Search and switch between dozens of open browser tabs with keyboard shortcuts. Free, no ads, works offline.",
     "description": "The description for the extension"
@@ -266,7 +311,10 @@
     "message": "Quick Start - MyTabSearch",
     "description": "Help page title"
   },
-  "importBackupBtn": "Import Restore",
+  "importBackupBtn": {
+    "message": "Import Restore",
+    "description": "Backup related."
+  },
   "invalidTabId": {
     "message": "Invalid tab ID",
     "description": "Message shown when tab ID is invalid"

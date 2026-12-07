@@ -19,20 +19,62 @@
     "message": "搜索已打开的标签页",
     "description": "ARIA label for the search input"
   },
-  "backupCancelBtn": "取消",
-  "backupExported": "备份已导出：$1",
-  "backupExportedClipboard": "备份内容已复制到剪贴板",
-  "backupImportConfirmHint": "检测到本机已有数据，请选择导入方式：",
-  "backupImportConfirmTitle": "导入恢复",
-  "backupImported": "恢复成功",
-  "backupInvalid": "备份文件不是有效的 JSON，导入已中止",
-  "backupMergeBtn": "合并",
-  "backupMergeTip": "将备份中的标签合并进本机，冲突以较新为准",
-  "backupMerged": "合并完成，新增 $1 个标签",
-  "backupOverwriteBtn": "完全覆盖",
-  "backupOverwriteTip": "以备份文件整体替换本机数据，不可恢复",
-  "backupSettingsTitle": "数据备份",
-  "backupTipText": "将本机的固定标签与设置导出为 JSON 文件，或从备份文件恢复数据。备份不依赖云端，仅保存在您选择的本地路径。",
+  "backupCancelBtn": {
+    "message": "取消",
+    "description": "Backup related."
+  },
+  "backupExported": {
+    "message": "备份已导出：$1",
+    "description": "Backup related."
+  },
+  "backupExportedClipboard": {
+    "message": "备份内容已复制到剪贴板",
+    "description": "Backup related."
+  },
+  "backupImportConfirmHint": {
+    "message": "检测到本机已有数据，请选择导入方式：",
+    "description": "Backup related."
+  },
+  "backupImportConfirmTitle": {
+    "message": "导入恢复",
+    "description": "Backup related."
+  },
+  "backupImported": {
+    "message": "恢复成功",
+    "description": "Backup related."
+  },
+  "backupInvalid": {
+    "message": "备份文件不是有效的 JSON，导入已中止",
+    "description": "Backup related."
+  },
+  "backupMergeBtn": {
+    "message": "合并",
+    "description": "Backup related."
+  },
+  "backupMergeTip": {
+    "message": "将备份中的标签合并进本机，冲突以较新为准",
+    "description": "Backup related."
+  },
+  "backupMerged": {
+    "message": "合并完成，新增 $1 个标签",
+    "description": "Backup related."
+  },
+  "backupOverwriteBtn": {
+    "message": "完全覆盖",
+    "description": "Backup related."
+  },
+  "backupOverwriteTip": {
+    "message": "以备份文件整体替换本机数据，不可恢复",
+    "description": "Backup related."
+  },
+  "backupSettingsTitle": {
+    "message": "数据备份",
+    "description": "Backup related."
+  },
+  "backupTipText": {
+    "message": "将本机的固定标签与设置导出为 JSON 文件，或从备份文件恢复数据。备份不依赖云端，仅保存在您选择的本地路径。",
+    "description": "Backup related."
+  },
   "btnSetupShortcut": {
     "message": "设置键盘快捷键",
     "description": "Button text to open shortcut settings"
@@ -125,7 +167,10 @@
     "message": "保存设置时出错: ",
     "description": "Prefix for error message when saving settings fails"
   },
-  "exportBackupBtn": "导出备份",
+  "exportBackupBtn": {
+    "message": "导出备份",
+    "description": "Backup related."
+  },
   "extDescription": {
     "message": "搜索并在多个打开的浏览器标签页之间快捷切换，无需使用鼠标即可完成。",
     "description": "The description for the extension"
@@ -266,7 +311,10 @@
     "message": "快速上手 - MyTabSearch",
     "description": "Help page title"
   },
-  "importBackupBtn": "导入恢复",
+  "importBackupBtn": {
+    "message": "导入恢复",
+    "description": "Backup related."
+  },
   "invalidTabId": {
     "message": "无效的标签页ID",
     "description": "Message shown when tab ID is invalid"
