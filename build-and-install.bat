@@ -9,8 +9,8 @@ echo.
 
 cd /d "%~dp0.."
 
-echo [1/3] 正在构建扩展...
-call npm run build:dev
+echo [1/3] 正在构建扩展（prod，保留扩展 ID）...
+call node build.config.js --env=prod --keep-key
 if %ERRORLEVEL% neq 0 (
     echo 构建失败！
     pause
@@ -18,7 +18,8 @@ if %ERRORLEVEL% neq 0 (
 )
 echo 构建完成！
 
-set CRX_PATH=%~dp0pack\out\my-tab-search-v2.0.0.crx
+for /f "usebackq delims=" %%v in (`node -p "require('./manifest.json').version"`) do set "VERSION=%%v"
+set CRX_PATH=%~dp0pack\out\my-tab-search-v%VERSION%.crx
 
 echo.
 echo [2/3] 尝试自动安装...

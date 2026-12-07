@@ -23,7 +23,11 @@ Uses the Node.js toolchain for packaging, including:
 
 ### Method 0: Using Batch Files (Recommended for Windows)
 
-Open the path `my-tab-search-project\chrome-extension\pack` in Windows Explorer, then double-click `pack.bat` to start the packaging task. Double-click `clean.bat` to clean the build output.
+Open the path `my-tab-search-project\chrome-extension\pack` in Windows Explorer, then double-click the batch file for your target:
+- `pack_prod.bat` → Chrome Web Store release (no key, compressed)
+- `pack_pre_prod.bat` → pre-release / local testing (keeps key, stable extension ID, compressed)
+- `pack_edge_prod.bat` → Edge Add-ons release (applies edge manifest, compressed)
+- `clean.bat` → clean the build output
 
 ### Method 1: Using npm Commands (Recommended)
 
@@ -33,11 +37,8 @@ Run from the project root directory:
 # Install dependencies
 npm install
 
-# Production build (includes code compression)
+# Production build (includes code compression, no key)
 npm run build
-
-# Development build (skips compression, faster)
-npm run build:dev
 
 # Clean build output
 npm run clean

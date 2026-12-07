@@ -1,10 +1,15 @@
 @echo off
-REM Edge Extension Packaging Script for Production Environment
-REM This script packages the Chrome extension for Edge Add-ons release
+REM ============================================================
+REM  pack_edge_prod.bat - Microsoft Edge Add-ons 发布打包
+REM
+REM  本地优先(Local-First)方案，无后端依赖。
+REM  Edge 商店对 manifest 无特殊要求，构建后以 manifest.edge.json
+REM  （与主 manifest 同步，无后端权限）覆盖产物，产物压缩。
+REM ============================================================
 
 echo ========================================
 echo Edge Extension Packaging Script
-REM Target Environment: PRODUCTION (Edge Add-ons)
+echo Target: PRODUCTION (Edge Add-ons, Local-First)
 echo ========================================
 echo.
 
@@ -16,18 +21,12 @@ if %ERRORLEVEL% NEQ 0 (
     pause
     exit /b 1
 )
-
 echo [OK] Node.js is installed
 echo.
 
 REM Change to chrome-extension directory (parent of pack directory)
 cd /d %~dp0..
 echo Current directory: %CD%
-echo.
-
-REM Set environment variable for target environment
-set EXTENSION_ENV=prod
-echo [OK] Target environment: %EXTENSION_ENV%
 echo.
 
 REM Install dependencies
@@ -41,7 +40,7 @@ if %ERRORLEVEL% NEQ 0 (
 echo [OK] Dependencies installed
 echo.
 
-REM Sync version from manifest.json to all files (including manifest.edge.json)
+REM Sync version from manifest.json to manifest.edge.json / package*.json
 echo [2/4] Syncing version across all files...
 call npm run sync-version
 if %ERRORLEVEL% NEQ 0 (
@@ -49,9 +48,9 @@ if %ERRORLEVEL% NEQ 0 (
 )
 echo.
 
-REM Build the extension
-echo [3/4] Building extension...
-call npm run build
+REM Build (prod: minified, no backend permissions)
+echo [3/4] Building extension (prod)...
+call node build.config.js --env=prod
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Build failed
     pause
@@ -60,9 +59,9 @@ if %ERRORLEVEL% NEQ 0 (
 echo [OK] Build completed
 echo.
 
-REM Replace manifest.json with Edge-specific version
-echo [4/4] Preparing Edge-specific manifest...
-copy /Y manifest.edge.json pack\out\build\manifest.json
+REM Replace build manifest with Edge-specific manifest (already synced to local-first)
+echo [4/4] Applying Edge-specific manifest...
+copy /Y manifest.edge.json pack\out\build\manifest.json >nul
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Failed to copy Edge manifest
     pause
@@ -71,28 +70,26 @@ if %ERRORLEVEL% NEQ 0 (
 echo [OK] Edge manifest applied
 echo.
 
-REM Package the extension
+REM Package the extension (with compression)
 echo Packaging for Edge Add-ons...
-call npm run package -- --skip-compress
+call npm run package
 if %ERRORLEVEL% NEQ 0 (
     echo [ERROR] Packaging failed
     pause
     exit /b 1
 )
-
+echo [OK] Package completed
 echo.
+
 echo ========================================
 echo Edge Packaging completed!
 echo ========================================
 echo.
 echo Output files are in: pack\out
-echo   - my-tab-search-v{version}.zip (for Edge Add-ons)
+echo   - my-tab-search-v{version}.zip (Edge Add-ons, compressed)
 echo.
-echo Warning: This package is configured for EDGE ADD-ONS
+echo Note: LOCAL-FIRST build, no backend required.
 echo.
 
-:: 等待 3 秒后自动退出
 timeout /t 3 /nobreak
-
-:: 脚本结束会自动退出，也可以显式退出
 exit

@@ -24,46 +24,34 @@ npm run build
    - 如果安装了 crx 工具：`my-tab-search-v{version}.crx` 文件（其中 {version} 是 manifest.json 中定义的版本号）
    - 如果未安装 crx 工具：`my-tab-search-v{version}.zip` 文件（作为备选方案，其中 {version} 是 manifest.json 中定义的版本号）
 
-## 开发调试模式（不压缩）
+## 打包脚本
 
-在开发和测试阶段，为了方便调试，可以跳过代码压缩步骤：
-
-### 方式 1：使用批处理文件（Windows，推荐）
-
-双击运行以下批处理文件：
+本地优先(Local-First)方案，扩展无后端依赖。提供三个生产打包脚本：
 
 ```batch
-# 生产版本（压缩）- 直接双击 pack.bat
-.\pack\pack.bat
+# Chrome Web Store 正式发布（去除 key，商店分配扩展 ID，压缩）
+.\pack\pack_prod.bat
 
-# 开发版本（不压缩）- 直接双击 pack-no-compress.bat
-.\pack\pack-no-compress.bat
+# 预发布 / 本地测试（保留 key，扩展 ID 稳定，压缩）
+# 用于商店上架前本机实测与数据迁移校验
+.\pack\pack_pre_prod.bat
+
+# Microsoft Edge Add-ons 发布（应用 edge manifest，压缩）
+.\pack\pack_edge_prod.bat
 ```
 
-### 方式 2：使用 npm 脚本
+### 等价 npm 命令
 
 ```bash
-# 开发模式（不压缩）
-npm run build:dev
+# CWS 正式发布（去 key）
+npm run build && npm run package
 
-# 或使用 compress=false 参数
-npm run build:compress=false
+# 预发布本地测试（留 key，扩展 ID 稳定）
+node build.config.js --env=prod --keep-key && npm run package
 
-# 生产模式（压缩）
-npm run build
+# Edge 发布
+npm run sync-version && npm run build && copy manifest.edge.json pack\out\build\manifest.json && npm run package
 ```
-
-### 方式 3：直接传递参数
-
-```bash
-# 使用 --compress=false 参数
-node pack/scripts/build.js --compress=false
-
-# 或使用 --skip-compress 参数
-node pack/scripts/build.js --skip-compress
-```
-
-**注意**：开发模式下打包的文件未经压缩，便于调试，但文件体积会较大。生产环境部署请使用默认的压缩打包。
 
 ## 目录结构
 

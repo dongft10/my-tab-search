@@ -123,17 +123,14 @@ Visit our [GitHub Pages](https://dongft10.github.io/my-tab-search/) for detailed
 npm install
 ```
 
-### Development Mode
+### Build
 
 ```bash
-# Development build (no compression, with env badge)
-npm run build:dev
-
-# QA environment build
-npm run build:qa
-
-# Production build (compressed)
+# Production build (compressed, no key)
 npm run build
+
+# Local testing build (compressed, keeps key so extension ID stays stable)
+node build.config.js --env=prod --keep-key
 ```
 
 After building, load the `pack/out/build/` directory in `chrome://extensions/`.
@@ -214,17 +211,16 @@ After packaging, the following files will be generated in the `pack/out` directo
 
 For detailed packaging instructions, please refer to [pack/PACKAGING.md](pack/PACKAGING.md)
 
-### Environment Configuration
+### About Environments
 
-The project supports three environments:
+This is a Local-First extension: all data lives locally, there is no backend API,
+so there is no dev/qa split. There is only a production build, with two variants
+differing only in the `manifest.key`:
 
-| Environment | API URL | Build Command |
-|-------------|---------|---------------|
-| Development | http://localhost:41532 | `npm run build:dev` |
-| QA | / | `npm run build:qa` |
-| Production | / | `npm run build` |
-
-Development and QA environments display an environment badge (green DEV or yellow QA) in the bottom left corner of the popup.
+| Scenario | Build Command | manifest key |
+|----------|---------------|--------------|
+| Local testing | `node build.config.js --env=prod --keep-key` | kept (stable ID) |
+| Store release | `npm run build` | removed (store-assigned ID) |
 
 ## Internationalization
 

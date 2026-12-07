@@ -16,16 +16,12 @@
   },
   "permissions": [
     "tabs",
+    "favicon",
     "storage",
     "activeTab",
     "alarms",
-    "system.display"
-  ],
-  "optional_permissions": [
-    "identity"
-  ],
-  "host_permissions": [
-    "https://mytabsearch.us.kg/*"
+    "system.display",
+    "downloads"
   ],
   "web_accessible_resources": [
     {
@@ -34,10 +30,17 @@
         "manifest.json",
         "html/about.html",
         "html/settings.html",
-        "html/help-tour.html"
+        "html/help-tour.html",
+        "js/about.js",
+        "js/settings.js",
+        "js/help-tour-page.js",
+        "js/i18n.js"
       ],
       "matches": [
         "<all_urls>"
+      ],
+      "extension_ids": [
+        "*"
       ]
     }
   ],

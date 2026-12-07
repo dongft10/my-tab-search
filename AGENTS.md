@@ -15,8 +15,8 @@ npm install
 # Build for production (minified)
 npm run build
 
-# Build for development (no compression)
-npm run build:dev
+# Build for local testing (prod, keep manifest key, stable extension ID)
+node build.config.js --env=prod --keep-key
 
 # Create zip package
 npm run package
@@ -81,7 +81,7 @@ chrome-extension/
 ## Notes
 
 - No ESLint/Prettier config - follow manual style guidelines
-- During the development and testing phase, after each front-end code adjustment is executed, remember to execute "npm run build:dev && npm run package"
+- During the development and testing phase, after each front-end code adjustment is executed, remember to execute "node build.config.js --env=prod --keep-key && npm run package"
 
 ## Git 远程仓库访问（固定走 SSH）
 

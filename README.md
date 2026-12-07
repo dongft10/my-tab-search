@@ -123,17 +123,14 @@ MyTabSearch 是一个高效的 Chrome 浏览器标签页管理扩展，旨在帮
 npm install
 ```
 
-### 开发模式
+### 构建
 
 ```bash
-# 开发构建（无压缩，带环境标识）
-npm run build:dev
-
-# QA 环境构建
-npm run build:qa
-
-# 生产构建（压缩）
+# 生产构建（压缩，去 key）
 npm run build
+
+# 本地测试构建（压缩，保留 key 使扩展 ID 稳定）
+node build.config.js --env=prod --keep-key
 ```
 
 构建完成后，在 `chrome://extensions/` 中加载 `pack/out/build/` 目录。
@@ -214,17 +211,15 @@ npm run clean    # 清理构建输出
 
 详细打包说明请参考 [pack/PACKAGING.md](pack/PACKAGING.md)
 
-### 环境配置
+### 关于环境
 
-项目支持三种环境：
+本扩展为本地优先(Local-First)方案，数据全部存于本地，无后端 API，因此无 dev/qa 环境之分。
+仅保留生产构建，两个变体差异只在 `manifest.key`：
 
-| 环境 | API 地址 | 构建命令 |
-|------|----------|----------|
-| Development | http://localhost:41532 | `npm run build:dev` |
-| QA | / | `npm run build:qa` |
-| Production | / | `npm run build` |
-
-开发环境和 QA 环境会在弹窗左下角显示环境标识（绿色 DEV 或黄色 QA）。
+| 场景 | 构建命令 | manifest key |
+|------|----------|--------------|
+| 本地测试 | `node build.config.js --env=prod --keep-key` | 保留（扩展 ID 稳定） |
+| 上架发布 | `npm run build` | 移除（商店分配 ID） |
 
 ## 国际化
 

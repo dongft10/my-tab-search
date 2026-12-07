@@ -21,11 +21,13 @@
 
 ## 使用方法
 
-### 方法零：使用 npm 命令（推荐）
+### 方法零：双击批处理脚本（Windows，推荐）
 
-windows资源管理器打开路径my-tab-search-project\chrome-extension\pack， 然后鼠标双击`pack.bat`即可开始执行打包任务。 双击`clean.bat` 则清理构建输出。
-
-
+在资源管理器打开 `my-tab-search-project\chrome-extension\pack`，按需双击：
+- `pack_prod.bat` → Chrome Web Store 正式发布（去 key，压缩）
+- `pack_pre_prod.bat` → 预发布/本地测试（留 key，扩展 ID 稳定，压缩）
+- `pack_edge_prod.bat` → Edge Add-ons 发布（应用 edge manifest，压缩）
+- `clean.bat` → 清理构建输出
 
 ### 方法一：使用 npm 命令（推荐）
 
@@ -35,11 +37,8 @@ windows资源管理器打开路径my-tab-search-project\chrome-extension\pack，
 # 安装依赖
 npm install
 
-# 生产构建（包含代码压缩）
+# 生产构建（包含代码压缩，去 key）
 npm run build
-
-# 开发构建（跳过压缩，速度快）
-npm run build:dev
 
 # 清理构建输出
 npm run clean
@@ -58,8 +57,11 @@ npm run clean
 ## 目录结构
 
 - `pack/` - 打包工具和输出目录
-  - `run-packaging.ps1` - 主要打包脚本
-  - `clean.ps1` - 清理构建输出脚本
+  - `pack_prod.bat` - CWS 正式发布打包脚本（去 key，压缩）
+  - `pack_pre_prod.bat` - 预发布/本地测试打包脚本（留 key，扩展 ID 稳定）
+  - `pack_edge_prod.bat` - Edge Add-ons 打包脚本
+  - `clean.bat` / `clean.ps1` - 清理构建输出脚本
+  - `run-packaging.ps1` - PowerShell 打包脚本
   - `scripts/` - Node.js 打包脚本目录
     - `build.js` - 综合构建脚本
     - `clean.js` - 清理脚本

@@ -223,7 +223,7 @@ export const FEATURE_LIMITS = {
 3. **P3 设置收敛**：language sync→local。
 4. **P4 备份能力**：backup.service + Settings 导出/导入。
 5. **P5 UI/文案**：去登录/升级入口，补备份提示。
-6. **回归**：`npm run build:dev` 通过 + 全功能回归。
+6. **回归**：`node build.config.js --env=prod --keep-key`（本地测试构建）通过 + 全功能回归（dev/qa 环境已随后端一并移除）。
 
 ---
 

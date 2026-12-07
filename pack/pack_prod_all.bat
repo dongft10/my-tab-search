@@ -97,7 +97,7 @@ echo ============================================================
 echo.
 echo Note: pack\out\build now holds the Edge prod manifest (no key).
 echo       For local testing reload, rebuild with:
-echo         node build.config.js --env=preprod --keep-key
+echo         node build.config.js --env=prod --keep-key
 echo.
 if /i "%~1"=="--no-pause" exit /b 0
 pause
